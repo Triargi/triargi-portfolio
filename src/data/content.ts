@@ -4,8 +4,9 @@ export const brand = {
   accentSecondary: "#7C3AED",
   businessEmail: "muhammadtriargi@gmail.com",
   phone: "(+62) 878-8393-4246",
-  calendly: "https://calendly.com/muhammad-triargi",
+  calendly: "https://calendly.com/muhammadtriargi",
   location: "Jakarta, Indonesia",
+  profileImage: "/images/argi-profile.png",
 };
 
 export const links = {
@@ -44,7 +45,7 @@ export const galleryItems = [
 ];
 
 export const timelinePhotos = [
-  { location: "Tokopedia, 2023", image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&q=80", size: "large" as const },
+  { location: "Muhammad Triargi, 2026", image: "/images/argi-profile.png", size: "large" as const },
   { location: "TikTok, 2024", image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&q=80", size: "medium" as const },
   { location: "Jiwa Group, 2025", image: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&q=80", size: "medium" as const },
   { location: "ITB, 2020", image: "https://images.unsplash.com/photo-1556761175-b413da4baf72?w=800&q=80", size: "small" as const },

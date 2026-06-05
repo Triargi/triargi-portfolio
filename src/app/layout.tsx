@@ -32,6 +32,7 @@ export const metadata: Metadata = {
     title: "Muhammad Triargi — Remote Web Developer",
     description: "Growth Strategist Turned Web Builder · Available for remote work worldwide",
     type: "website",
+    images: [{ url: "/images/argi-profile.png", width: 1200, height: 630, alt: "Muhammad Triargi" }],
   },
 };
 

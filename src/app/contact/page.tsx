@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { PageHeader } from "@/components/PageHeader";
 import { brand, links } from "@/data/content";
@@ -49,8 +50,11 @@ export default function ContactPage() {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="flex flex-col justify-center rounded-2xl border border-accent/20 bg-accent/5 p-12 text-center"
+            className="flex flex-col items-center justify-center rounded-2xl border border-accent/20 bg-accent/5 p-12 text-center"
           >
+            <div className="relative mb-6 h-24 w-24 overflow-hidden rounded-full border-2 border-accent/40">
+              <Image src={brand.profileImage} alt="Muhammad Triargi" fill className="object-cover object-top" />
+            </div>
             <p className="font-display text-3xl font-bold">{t.brand.available}</p>
             <p className="mt-4 text-muted">{t.home.contactDesc}</p>
             <div className="mt-10 flex flex-col gap-4">

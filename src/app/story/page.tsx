@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { PageHeader } from "@/components/PageHeader";
-import { links } from "@/data/content";
+import { brand, links } from "@/data/content";
 import { useTranslation } from "@/contexts/LanguageContext";
 
 export default function StoryPage() {
@@ -50,14 +50,15 @@ export default function StoryPage() {
               &ldquo;{t.brand.quote}&rdquo;
             </blockquote>
           </div>
-          <div className="relative h-80 overflow-hidden rounded-2xl lg:h-auto">
+          <div className="relative h-96 overflow-hidden rounded-2xl border border-accent/20 lg:h-[480px]">
             <Image
-              src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80"
-              alt="Community"
+              src={brand.profileImage}
+              alt="Muhammad Triargi"
               fill
-              className="object-cover"
-              unoptimized
+              className="object-cover object-top"
+              priority
             />
+            <div className="absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent" />
           </div>
         </div>
 
