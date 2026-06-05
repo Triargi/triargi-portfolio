@@ -4,8 +4,11 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { PageHeader } from "@/components/PageHeader";
 import { projects } from "@/data/content";
+import { useTranslation } from "@/contexts/LanguageContext";
 
 export default function ProjectsPage() {
+  const { t } = useTranslation();
+
   const grouped = projects.reduce<Record<string, typeof projects>>((acc, p) => {
     if (!acc[p.season]) acc[p.season] = [];
     acc[p.season].push(p);
@@ -16,12 +19,7 @@ export default function ProjectsPage() {
 
   return (
     <main>
-      <PageHeader
-        label="Portfolio"
-        title="Projects"
-        highlight="Hall of Fame"
-        description="From AI dashboards to brand campaigns — innovative builds that define my craft across seasons."
-      />
+      <PageHeader label={t.projects.label} title={t.projects.title} highlight={t.projects.highlight} description={t.projects.desc} />
 
       <section className="mx-auto max-w-7xl px-6 pb-32">
         {seasons.map((season) => (
@@ -37,16 +35,11 @@ export default function ProjectsPage() {
                   transition={{ delay: i * 0.05 }}
                   className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-border"
                 >
-                  <Image
-                    src={project.image}
-                    alt={project.name}
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-110"
-                    unoptimized
-                  />
+                  <Image src={project.image} alt={project.name} fill className="object-cover transition-transform duration-700 group-hover:scale-110" unoptimized />
                   <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-80" />
                   <div className="absolute bottom-6 left-6">
                     <p className="font-display text-xl font-bold">{project.name}</p>
+                    <p className="mt-1 text-xs text-accent">{project.stack}</p>
                   </div>
                 </motion.div>
               ))}

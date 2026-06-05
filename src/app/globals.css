@@ -108,3 +108,20 @@ body {
   height: 100vh;
   height: 100dvh;
 }
+
+@media print {
+  header,
+  footer,
+  nav {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+    color: black;
+  }
+
+  .resume-content {
+    max-width: 100%;
+  }
+}

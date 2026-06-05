@@ -28,7 +28,7 @@ export function PageHeader({ label, title, highlight, description }: PageHeaderP
         {title}
         {highlight && (
           <>
-            <br />
+            {" "}
             <span className="text-accent">{highlight}</span>
           </>
         )}

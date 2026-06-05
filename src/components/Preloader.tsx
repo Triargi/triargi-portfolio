@@ -3,7 +3,6 @@
 import { useEffect, useState, Suspense } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import dynamic from "next/dynamic";
-import { brand } from "@/data/content";
 
 const WebGLSphere = dynamic(() => import("./WebGLSphere").then((m) => m.WebGLSphere), {
   ssr: false,
@@ -49,16 +48,11 @@ export function Preloader({ onComplete }: { onComplete: () => void }) {
               <WebGLSphere />
             </div>
           </Suspense>
-
           <p className="font-display text-sm uppercase tracking-[0.4em] text-muted">
-            Load {brand.shortName}
+            Load Triargi
           </p>
-
           <div className="mt-6 h-px w-48 overflow-hidden bg-border">
-            <motion.div
-              className="h-full bg-accent"
-              style={{ width: `${progress}%` }}
-            />
+            <motion.div className="h-full bg-accent" style={{ width: `${progress}%` }} />
           </div>
           <p className="mt-3 font-mono text-xs text-accent">{progress}%</p>
         </motion.div>

@@ -2,27 +2,22 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useTranslation } from "@/contexts/LanguageContext";
 
 export function TapToLock({ children }: { children: React.ReactNode }) {
   const [locked, setLocked] = useState(false);
+  const { t } = useTranslation();
 
-  const toggle = useCallback(() => {
-    setLocked((prev) => !prev);
-  }, []);
+  const toggle = useCallback(() => setLocked((prev) => !prev), []);
 
   useEffect(() => {
-    if (locked) {
-      document.body.classList.add("scroll-locked");
-    } else {
-      document.body.classList.remove("scroll-locked");
-    }
+    document.body.classList.toggle("scroll-locked", locked);
     return () => document.body.classList.remove("scroll-locked");
   }, [locked]);
 
   return (
     <div className="relative">
       {children}
-
       <AnimatePresence>
         {!locked && (
           <motion.button
@@ -32,11 +27,10 @@ export function TapToLock({ children }: { children: React.ReactNode }) {
             onClick={toggle}
             className="absolute bottom-8 left-1/2 z-20 -translate-x-1/2 rounded-full border border-accent/40 bg-background/60 px-6 py-2 text-xs uppercase tracking-[0.3em] text-accent backdrop-blur-md transition-all hover:bg-accent hover:text-background"
           >
-            tap to lock
+            {t.tapLock}
           </motion.button>
         )}
       </AnimatePresence>
-
       <AnimatePresence>
         {locked && (
           <motion.button
@@ -46,7 +40,7 @@ export function TapToLock({ children }: { children: React.ReactNode }) {
             onClick={toggle}
             className="fixed bottom-8 left-1/2 z-50 -translate-x-1/2 rounded-full border border-foreground/20 bg-background/80 px-6 py-2 text-xs uppercase tracking-[0.3em] text-foreground backdrop-blur-md"
           >
-            back to scroll
+            {t.tapUnlock}
           </motion.button>
         )}
       </AnimatePresence>

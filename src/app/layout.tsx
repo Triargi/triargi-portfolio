@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Syne } from "next/font/google";
 import "./globals.css";
+import { LanguageProvider } from "@/contexts/LanguageContext";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { RotateDevice } from "@/components/RotateDevice";
 import { Navigation } from "@/components/Navigation";
@@ -24,28 +25,28 @@ const syne = Syne({
 });
 
 export const metadata: Metadata = {
-  title: "Muhammad Triargi — Digital Builder",
+  title: "Muhammad Triargi — Remote Web Developer",
   description:
-    "Portfolio of Muhammad Triargi — AI, Digital Marketing, Front End & UI/UX. Building intelligent digital experiences.",
+    "Growth strategist turned web builder. Muhammad Triargi builds modern websites for US and worldwide remote teams — AI, Front End, UI/UX.",
   openGraph: {
-    title: "Muhammad Triargi — Digital Builder",
-    description: "AI · Digital Marketing · Front End · UI/UX",
+    title: "Muhammad Triargi — Remote Web Developer",
+    description: "Growth Strategist Turned Web Builder · Available for remote work worldwide",
     type: "website",
   },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${syne.variable}`}>
       <body className="bg-background text-foreground antialiased">
-        <RotateDevice />
-        <Navigation />
-        <SmoothScroll>{children}</SmoothScroll>
-        <Footer />
+        <LanguageProvider>
+          <RotateDevice />
+          <Navigation />
+          <SmoothScroll>{children}</SmoothScroll>
+          <Footer />
+        </LanguageProvider>
       </body>
     </html>
   );
