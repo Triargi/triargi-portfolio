@@ -1,35 +1,35 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { Syne } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/SmoothScroll";
-import { RotateDevice } from "@/components/RotateDevice";
-import { Navigation } from "@/components/Navigation";
-import { Footer } from "@/components/Footer";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const syne = Syne({
-  variable: "--font-syne",
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
-  title: "Muhammad Triargi — Digital Builder",
+  metadataBase: new URL("https://muhammadtriargi.com"),
+  title: "Muhammad Triargi — Growth & Product Strategist",
   description:
-    "Portfolio of Muhammad Triargi — AI, Digital Marketing, Front End & UI/UX. Building intelligent digital experiences.",
+    "Growth & Product Strategist with 5+ years across e-commerce, retail, and FMCG. Scaling GMV, building product operations frameworks, and turning insights into execution-ready systems.",
   openGraph: {
-    title: "Muhammad Triargi — Digital Builder",
-    description: "AI · Digital Marketing · Front End · UI/UX",
+    title: "Muhammad Triargi — Growth & Product Strategist",
+    description:
+      "Growth Strategy · Product Operations · Data Analytics · Performance Marketing",
     type: "website",
   },
 };
@@ -40,12 +40,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${syne.variable}`}>
+    <html
+      lang="en"
+      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+    >
       <body className="bg-background text-foreground antialiased">
-        <RotateDevice />
-        <Navigation />
         <SmoothScroll>{children}</SmoothScroll>
-        <Footer />
       </body>
     </html>
   );
