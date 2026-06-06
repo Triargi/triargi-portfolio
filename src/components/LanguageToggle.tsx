@@ -2,23 +2,35 @@
 
 import { useTranslation } from "@/contexts/LanguageContext";
 
-export function LanguageToggle() {
+export function LanguageToggle({ dark = false }: { dark?: boolean }) {
   const { locale, setLocale } = useTranslation();
 
   return (
-    <div className="flex items-center rounded-full border border-border bg-surface/50 p-0.5 text-xs font-medium uppercase tracking-wider">
+    <div
+      className={`flex items-center rounded-full p-0.5 text-xs font-bold uppercase tracking-wider ${
+        dark ? "bg-dark-surface border border-border-dark" : "bg-surface border border-border"
+      }`}
+    >
       <button
         onClick={() => setLocale("en")}
-        className={`rounded-full px-3 py-1 transition-all ${
-          locale === "en" ? "bg-accent text-background" : "text-muted hover:text-foreground"
+        className={`rounded-full px-2.5 py-1 transition-all ${
+          locale === "en"
+            ? "bg-accent text-[#0a0a0a]"
+            : dark
+              ? "text-muted hover:text-foreground"
+              : "text-muted hover:text-foreground"
         }`}
       >
         EN
       </button>
       <button
         onClick={() => setLocale("id")}
-        className={`rounded-full px-3 py-1 transition-all ${
-          locale === "id" ? "bg-accent text-background" : "text-muted hover:text-foreground"
+        className={`rounded-full px-2.5 py-1 transition-all ${
+          locale === "id"
+            ? "bg-accent text-[#0a0a0a]"
+            : dark
+              ? "text-muted hover:text-foreground"
+              : "text-muted hover:text-foreground"
         }`}
       >
         ID

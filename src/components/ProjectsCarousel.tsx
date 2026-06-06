@@ -1,46 +1,49 @@
 "use client";
 
-import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useScroll, useTransform } from "framer-motion";
 import { projects } from "@/data/content";
 import { useTranslation } from "@/contexts/LanguageContext";
 
 export function ProjectsCarousel() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const x = useTransform(scrollYProgress, [0, 1], ["0%", "-30%"]);
   const { t } = useTranslation();
 
   return (
-    <section ref={ref} className="overflow-hidden py-32">
-      <div className="mx-auto max-w-7xl px-6">
-        <h2 className="font-display text-5xl font-bold md:text-7xl">
-          {t.projects.title}{" "}
-          <span className="text-accent">{t.projects.highlight}</span>
-        </h2>
-        <p className="mt-4 max-w-xl text-muted">{t.projects.desc}</p>
-      </div>
-
-      <motion.div style={{ x }} className="mt-16 flex gap-6 px-6">
-        {projects.map((project) => (
-          <div key={project.name} className="group relative h-80 w-64 flex-shrink-0 overflow-hidden rounded-2xl border border-border bg-surface">
-            <Image src={project.image} alt={project.name} fill className="object-cover opacity-70 transition-all duration-500 group-hover:scale-110 group-hover:opacity-100" unoptimized />
-            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
-            <div className="absolute bottom-4 left-4">
-              <p className="font-mono text-xs text-accent">{project.season}</p>
-              <p className="font-display mt-1 text-lg font-bold">{project.name}</p>
-              <p className="text-xs text-muted">{project.stack}</p>
-            </div>
+    <section className="section-dark topo-bg-dark py-32">
+      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+        <div className="grid gap-8 lg:grid-cols-2 lg:items-end">
+          <div>
+            <h2 className="font-display text-6xl tracking-wider text-white md:text-8xl">
+              {t.projects.title.toUpperCase()}
+            </h2>
+            <p className="font-serif-display mt-2 text-5xl italic text-accent md:text-6xl">
+              {t.projects.highlight}
+            </p>
           </div>
-        ))}
-      </motion.div>
+          <p className="text-muted lg:text-right">{t.projects.desc}</p>
+        </div>
 
-      <div className="mx-auto mt-12 max-w-7xl px-6">
-        <Link href="/projects" className="inline-flex items-center gap-2 text-sm uppercase tracking-[0.3em] text-accent transition-colors hover:text-foreground">
-          {t.home.viewProjects} →
-        </Link>
+        <div className="mt-16 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+          {projects.map((project) => (
+            <div
+              key={project.name}
+              className="group relative aspect-[3/4] overflow-hidden rounded-xl border border-border-dark bg-dark-surface"
+            >
+              <Image src={project.image} alt={project.name} fill className="object-cover opacity-80 transition-all duration-500 group-hover:scale-105 group-hover:opacity-100" unoptimized />
+              <div className="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-transparent" />
+              <div className="absolute bottom-4 left-4">
+                <p className="font-mono text-[10px] text-accent">{project.season}</p>
+                <p className="font-display mt-1 text-sm tracking-wide text-white">{project.name}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-12">
+          <Link href="/projects" className="font-display text-sm tracking-[0.3em] text-accent transition-colors hover:text-white">
+            {t.home.viewProjects.toUpperCase()} →
+          </Link>
+        </div>
       </div>
     </section>
   );

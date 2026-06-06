@@ -5,41 +5,42 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { MeshDistortMaterial, Float } from "@react-three/drei";
 import * as THREE from "three";
 
-function Sphere() {
+function Sphere({ variant }: { variant?: "loader" | "default" }) {
   const meshRef = useRef<THREE.Mesh>(null);
+  const isLoader = variant === "loader";
 
   useFrame((state) => {
     if (meshRef.current) {
-      meshRef.current.rotation.x = state.clock.elapsedTime * 0.15;
-      meshRef.current.rotation.y = state.clock.elapsedTime * 0.25;
+      meshRef.current.rotation.x = state.clock.elapsedTime * 0.12;
+      meshRef.current.rotation.y = state.clock.elapsedTime * 0.2;
     }
   });
 
   return (
-    <Float speed={2} rotationIntensity={0.5} floatIntensity={1}>
-      <mesh ref={meshRef} scale={1.8}>
-        <icosahedronGeometry args={[1, 4]} />
+    <Float speed={1.5} rotationIntensity={0.4} floatIntensity={0.8}>
+      <mesh ref={meshRef} scale={isLoader ? 2.2 : 1.8}>
+        <boxGeometry args={[1, 1, 0.3]} />
         <MeshDistortMaterial
-          color="#00E5FF"
-          emissive="#00E5FF"
-          emissiveIntensity={0.3}
-          distort={0.35}
-          speed={2}
-          roughness={0.2}
-          metalness={0.8}
+          color={isLoader ? "#1a1a18" : "#00A3FF"}
+          emissive={isLoader ? "#333" : "#00A3FF"}
+          emissiveIntensity={isLoader ? 0.1 : 0.3}
+          distort={0.15}
+          speed={1.5}
+          roughness={0.3}
+          metalness={0.9}
         />
       </mesh>
     </Float>
   );
 }
 
-export function WebGLSphere() {
+export function WebGLSphere({ variant = "default" }: { variant?: "loader" | "default" }) {
   return (
     <Canvas camera={{ position: [0, 0, 4], fov: 45 }} gl={{ antialias: true, alpha: true }}>
-      <ambientLight intensity={0.3} />
-      <pointLight position={[5, 5, 5]} intensity={1} color="#00E5FF" />
-      <pointLight position={[-5, -5, -5]} intensity={0.5} color="#7C3AED" />
-      <Sphere />
+      <ambientLight intensity={0.5} />
+      <pointLight position={[5, 5, 5]} intensity={1.2} color="#ffffff" />
+      <pointLight position={[-3, -2, 2]} intensity={0.4} color="#00A3FF" />
+      <Sphere variant={variant} />
     </Canvas>
   );
 }

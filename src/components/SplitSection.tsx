@@ -12,37 +12,47 @@ interface SplitSectionProps {
   image: string;
   linkText: string;
   reversed?: boolean;
+  dark?: boolean;
 }
 
-export function SplitSection({ titleTop, titleBottom, description, href, image, linkText, reversed = false }: SplitSectionProps) {
+export function SplitSection({
+  titleTop,
+  titleBottom,
+  description,
+  href,
+  image,
+  linkText,
+  reversed = false,
+  dark = false,
+}: SplitSectionProps) {
   return (
-    <section className="relative min-h-[80vh] overflow-hidden">
-      <div className={`flex min-h-[80vh] flex-col ${reversed ? "md:flex-row-reverse" : "md:flex-row"}`}>
+    <section className={`relative min-h-[70vh] overflow-hidden ${dark ? "section-dark topo-bg-dark" : "section-light topo-bg"}`}>
+      <div className={`flex min-h-[70vh] flex-col ${reversed ? "md:flex-row-reverse" : "md:flex-row"}`}>
         <motion.div
-          initial={{ opacity: 0, x: reversed ? 60 : -60 }}
+          initial={{ opacity: 0, x: reversed ? 40 : -40 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
           className="flex flex-1 flex-col justify-center px-6 py-20 md:px-16"
         >
-          <h2 className="font-display text-6xl font-extrabold leading-none md:text-8xl">
-            <span className="block text-muted/40">{titleTop}</span>
-            <span className="block text-accent">{titleBottom}</span>
+          <h2>
+            <span className={`font-display block text-6xl tracking-wider md:text-8xl ${dark ? "text-white/30" : "text-[#0a0a0a]/20"}`}>
+              {titleTop}
+            </span>
+            <span className="font-serif-display block text-5xl italic text-accent md:text-7xl">{titleBottom}</span>
           </h2>
           <p className="mt-6 max-w-md text-muted">{description}</p>
-          <Link href={href} className="mt-8 inline-flex w-fit items-center gap-2 border-b border-accent pb-1 text-sm uppercase tracking-[0.3em] text-accent transition-colors hover:text-foreground">
-            {linkText} →
+          <Link href={href} className="mt-8 font-display text-sm tracking-[0.3em] text-accent transition-colors hover:opacity-70">
+            {linkText.toUpperCase()} →
           </Link>
         </motion.div>
         <motion.div
-          initial={{ opacity: 0, scale: 1.1 }}
+          initial={{ opacity: 0, scale: 1.05 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 1 }}
-          className="relative min-h-[50vh] flex-1"
+          className="relative min-h-[45vh] flex-1"
         >
           <Image src={image} alt={titleBottom} fill className="object-cover" unoptimized />
-          <div className="absolute inset-0 bg-gradient-to-r from-background/40 to-transparent" />
         </motion.div>
       </div>
     </section>

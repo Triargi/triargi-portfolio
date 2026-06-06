@@ -12,6 +12,7 @@ interface ParallaxRevealProps {
   location: string;
   size?: "large" | "medium" | "small";
   index: number;
+  light?: boolean;
 }
 
 const sizeClasses = {
@@ -20,7 +21,7 @@ const sizeClasses = {
   small: "col-span-1 row-span-1 min-h-[200px]",
 };
 
-export function ParallaxReveal({ image, location, size = "medium", index }: ParallaxRevealProps) {
+export function ParallaxReveal({ image, location, size = "medium", index, light = false }: ParallaxRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLDivElement>(null);
 
@@ -59,12 +60,12 @@ export function ParallaxReveal({ image, location, size = "medium", index }: Para
   }, [index]);
 
   return (
-    <div ref={ref} className={`relative overflow-hidden rounded-2xl ${sizeClasses[size]}`}>
+    <div ref={ref} className={`relative overflow-hidden rounded-xl border ${light ? "border-border" : "border-border-dark"} ${sizeClasses[size]}`}>
       <div ref={imgRef} className="absolute inset-0 scale-110">
-        <Image src={image} alt={location} fill className="object-cover" unoptimized />
+        <Image src={image} alt={location} fill className="object-cover" unoptimized={image.startsWith("http")} />
       </div>
-      <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
-      <p className="absolute bottom-4 left-4 font-display text-sm font-medium uppercase tracking-wider">
+      <div className={`absolute inset-0 bg-gradient-to-t ${light ? "from-cream/90" : "from-dark/80"} via-transparent to-transparent`} />
+      <p className={`absolute bottom-4 left-4 font-display text-xs tracking-[0.2em] uppercase ${light ? "text-[#0a0a0a]" : "text-white"}`}>
         {location}
       </p>
     </div>

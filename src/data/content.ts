@@ -1,7 +1,7 @@
 export const brand = {
   signature: "MT",
-  accent: "#00E5FF",
-  accentSecondary: "#7C3AED",
+  accent: "#00A3FF",
+  accentSecondary: "#0066CC",
   businessEmail: "muhammadtriargi@gmail.com",
   phone: "(+62) 878-8393-4246",
   calendly: "https://calendly.com/muhammadtriargi",

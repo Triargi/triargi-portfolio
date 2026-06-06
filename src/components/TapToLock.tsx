@@ -25,7 +25,7 @@ export function TapToLock({ children }: { children: React.ReactNode }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
             onClick={toggle}
-            className="absolute bottom-8 left-1/2 z-20 -translate-x-1/2 rounded-full border border-accent/40 bg-background/60 px-6 py-2 text-xs uppercase tracking-[0.3em] text-accent backdrop-blur-md transition-all hover:bg-accent hover:text-background"
+            className="absolute bottom-24 left-1/2 z-20 -translate-x-1/2 rounded-full bg-accent px-6 py-2 text-xs font-bold uppercase tracking-[0.3em] text-[#0a0a0a]"
           >
             {t.tapLock}
           </motion.button>
@@ -38,7 +38,7 @@ export function TapToLock({ children }: { children: React.ReactNode }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={toggle}
-            className="fixed bottom-8 left-1/2 z-50 -translate-x-1/2 rounded-full border border-foreground/20 bg-background/80 px-6 py-2 text-xs uppercase tracking-[0.3em] text-foreground backdrop-blur-md"
+            className="fixed bottom-8 left-1/2 z-50 -translate-x-1/2 rounded-full border border-border bg-cream px-6 py-2 text-xs font-bold uppercase tracking-[0.3em] text-[#0a0a0a]"
           >
             {t.tapUnlock}
           </motion.button>

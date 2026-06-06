@@ -1,13 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --background: #050505;
-  --foreground: #f5f5f5;
-  --muted: #888888;
-  --accent: #00e5ff;
-  --accent-secondary: #7c3aed;
-  --surface: #111111;
-  --border: #222222;
+  --background: #eeede8;
+  --foreground: #0a0a0a;
+  --muted: #5c5c5c;
+  --accent: #00a3ff;
+  --accent-bright: #00c8ff;
+  --accent-secondary: #0066cc;
+  --cream: #eeede8;
+  --dark: #121210;
+  --dark-surface: #1a1a18;
+  --surface: #e4e3de;
+  --border: #d4d3ce;
+  --border-dark: #2a2a28;
 }
 
 @theme inline {
@@ -15,12 +20,18 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-accent-bright: var(--accent-bright);
   --color-accent-secondary: var(--accent-secondary);
+  --color-cream: var(--cream);
+  --color-dark: var(--dark);
+  --color-dark-surface: var(--dark-surface);
   --color-surface: var(--surface);
   --color-border: var(--border);
+  --color-border-dark: var(--border-dark);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-display: var(--font-syne);
+  --font-display: var(--font-bebas);
+  --font-serif: var(--font-playfair);
 }
 
 * {
@@ -49,7 +60,7 @@ html.lenis body {
 }
 
 body {
-  background: var(--background);
+  background: var(--cream);
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
   overflow-x: hidden;
@@ -57,22 +68,92 @@ body {
 
 ::selection {
   background: var(--accent);
-  color: var(--background);
+  color: #000;
 }
 
 .font-display {
   font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+  letter-spacing: 0.04em;
 }
 
-.text-gradient {
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.font-serif-display {
+  font-family: var(--font-serif), Georgia, serif;
 }
 
-.glow-accent {
-  text-shadow: 0 0 40px rgba(0, 229, 255, 0.4);
+/* Topographic contour texture — Lando-style */
+.topo-bg {
+  background-color: var(--cream);
+  background-image: url("data:image/svg+xml,%3Csvg width='800' height='800' viewBox='0 0 800 800' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c8c7c2' stroke-width='0.8' opacity='0.55'%3E%3Cellipse cx='400' cy='400' rx='120' ry='80'/%3E%3Cellipse cx='400' cy='400' rx='180' ry='130'/%3E%3Cellipse cx='400' cy='400' rx='250' ry='190'/%3E%3Cellipse cx='400' cy='400' rx='330' ry='260'/%3E%3Cellipse cx='400' cy='400' rx='420' ry='340'/%3E%3Cellipse cx='200' cy='300' rx='100' ry='70'/%3E%3Cellipse cx='600' cy='500' rx='130' ry='90'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 600px 600px;
+}
+
+.topo-bg-dark {
+  background-color: var(--dark);
+  background-image: url("data:image/svg+xml,%3Csvg width='800' height='800' viewBox='0 0 800 800' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%232a2a28' stroke-width='0.8' opacity='0.9'%3E%3Cellipse cx='400' cy='400' rx='120' ry='80'/%3E%3Cellipse cx='400' cy='400' rx='180' ry='130'/%3E%3Cellipse cx='400' cy='400' rx='250' ry='190'/%3E%3Cellipse cx='400' cy='400' rx='330' ry='260'/%3E%3Cellipse cx='400' cy='400' rx='420' ry='340'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 600px 600px;
+}
+
+.section-light {
+  --background: var(--cream);
+  --foreground: #0a0a0a;
+  --muted: #5c5c5c;
+  --border: #d4d3ce;
+  background: var(--cream);
+  color: #0a0a0a;
+}
+
+.section-dark {
+  --background: var(--dark);
+  --foreground: #f5f5f5;
+  --muted: #888888;
+  --border: var(--border-dark);
+  background: var(--dark);
+  color: #f5f5f5;
+}
+
+.btn-accent {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background: var(--accent);
+  padding: 0.625rem 1.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #0a0a0a;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.btn-accent:hover {
+  background: var(--accent-bright);
+  transform: scale(1.03);
+}
+
+.btn-accent-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 2px solid var(--accent);
+  padding: 0.625rem 1.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  transition: all 0.2s;
+}
+
+.section-dark .btn-accent-outline {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-accent-outline:hover {
+  background: var(--accent);
+  color: #0a0a0a;
 }
 
 .horizontal-scroll-section {
@@ -85,13 +166,12 @@ body {
   will-change: transform;
 }
 
-@keyframes pulse-glow {
-  0%, 100% { opacity: 0.4; }
-  50% { opacity: 1; }
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 2s ease-in-out infinite;
+.wireframe-overlay {
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='300' height='360' viewBox='0 0 300 360' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M60 80 L30 180 L60 280' stroke='white' stroke-width='1.5' opacity='0.35'/%3E%3Cpath d='M240 80 L270 180 L240 280' stroke='white' stroke-width='1.5' opacity='0.35'/%3E%3Cpath d='M80 60 L150 40 L220 60' stroke='white' stroke-width='1' opacity='0.25'/%3E%3Cpath d='M80 300 L150 320 L220 300' stroke='white' stroke-width='1' opacity='0.25'/%3E%3Cellipse cx='150' cy='180' rx='90' ry='110' stroke='white' stroke-width='1' opacity='0.2'/%3E%3Cpath d='M100 120 L200 120 M100 180 L200 180 M100 240 L200 240' stroke='white' stroke-width='0.75' opacity='0.15'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 @keyframes spin-slow {
@@ -109,18 +189,23 @@ body {
   height: 100dvh;
 }
 
+/* Social fan cards */
+.social-fan-card {
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
 @media print {
   header,
   footer,
   nav {
     display: none !important;
   }
-
   body {
     background: white;
     color: black;
   }
-
   .resume-content {
     max-width: 100%;
   }

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { Syne } from "next/font/google";
+import { Geist, Geist_Mono, Bebas_Neue, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { SmoothScroll } from "@/components/SmoothScroll";
@@ -18,16 +17,23 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const syne = Syne({
-  variable: "--font-syne",
+const bebas = Bebas_Neue({
+  variable: "--font-bebas",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: "400",
+});
+
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
   title: "Muhammad Triargi — Remote Web Developer",
   description:
-    "Growth strategist turned web builder. Muhammad Triargi builds modern websites for US and worldwide remote teams — AI, Front End, UI/UX.",
+    "Growth strategist turned web builder. Muhammad Triargi builds modern websites for US and worldwide remote teams.",
   openGraph: {
     title: "Muhammad Triargi — Remote Web Developer",
     description: "Growth Strategist Turned Web Builder · Available for remote work worldwide",
@@ -40,8 +46,8 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${syne.variable}`}>
-      <body className="bg-background text-foreground antialiased">
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${bebas.variable} ${playfair.variable}`}>
+      <body className="bg-cream text-foreground antialiased">
         <LanguageProvider>
           <RotateDevice />
           <Navigation />

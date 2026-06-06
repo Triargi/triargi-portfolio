@@ -39,25 +39,27 @@ export function HorizontalScroll() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="horizontal-scroll-section relative h-screen">
-      <div className="absolute top-8 left-8 z-10">
-        <h2 className="font-display text-4xl font-bold md:text-6xl">
-          {t.home.galleryTitle}{" "}
-          <span className="text-accent">{t.home.galleryHighlight}</span>
+    <section ref={sectionRef} className="section-dark topo-bg-dark horizontal-scroll-section relative h-screen">
+      <div className="absolute top-8 left-6 z-10 md:left-10">
+        <h2 className="font-display text-5xl tracking-wider text-white md:text-7xl">
+          {t.home.galleryTitle.toUpperCase()}
         </h2>
+        <p className="font-serif-display mt-1 text-4xl italic text-accent md:text-5xl">
+          {t.home.galleryHighlight}
+        </p>
       </div>
 
-      <div ref={trackRef} className="horizontal-scroll-track h-full items-center gap-6 pr-8 pl-8 pt-32">
-        {galleryItems.map((item, i) => (
+      <div ref={trackRef} className="horizontal-scroll-track h-full items-center gap-5 pr-8 pl-8 pt-36">
+        {galleryItems.map((item) => (
           <div
             key={item.id}
-            className="group relative h-[60vh] w-[70vw] max-w-md flex-shrink-0 overflow-hidden rounded-2xl md:w-[400px]"
+            className="group relative h-[58vh] w-[65vw] max-w-sm flex-shrink-0 overflow-hidden rounded-2xl border border-border-dark md:w-[380px]"
           >
-            <Image src={item.image} alt={item.title} fill className="object-cover transition-transform duration-700 group-hover:scale-105" sizes="400px" unoptimized />
-            <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
-            <div className="absolute bottom-6 left-6">
+            <Image src={item.image} alt={item.title} fill className="object-cover transition-transform duration-700 group-hover:scale-105" sizes="380px" unoptimized />
+            <div className="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-transparent" />
+            <div className="absolute bottom-5 left-5">
               <p className="font-mono text-xs text-accent">{item.tag}</p>
-              <p className="font-display mt-1 text-xl font-bold">{item.title}</p>
+              <p className="font-display mt-1 text-xl tracking-wide text-white">{item.title}</p>
               <p className="text-sm text-muted">{item.year}</p>
             </div>
           </div>

@@ -6,7 +6,7 @@ import dynamic from "next/dynamic";
 
 const WebGLSphere = dynamic(() => import("./WebGLSphere").then((m) => m.WebGLSphere), {
   ssr: false,
-  loading: () => <div className="h-32 w-32 animate-pulse rounded-full bg-accent/20" />,
+  loading: () => <div className="font-display text-6xl font-bold text-[#0a0a0a]">MT</div>,
 });
 
 export function Preloader({ onComplete }: { onComplete: () => void }) {
@@ -27,8 +27,8 @@ export function Preloader({ onComplete }: { onComplete: () => void }) {
       } else {
         setTimeout(() => {
           setDone(true);
-          setTimeout(onComplete, 600);
-        }, 300);
+          setTimeout(onComplete, 500);
+        }, 200);
       }
     };
     frame = requestAnimationFrame(tick);
@@ -39,22 +39,21 @@ export function Preloader({ onComplete }: { onComplete: () => void }) {
     <AnimatePresence>
       {!done && (
         <motion.div
-          exit={{ opacity: 0, scale: 1.05 }}
-          transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-background"
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.5 }}
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-accent"
         >
-          <Suspense fallback={null}>
-            <div className="mb-8 h-40 w-40">
-              <WebGLSphere />
+          <Suspense fallback={<div className="font-display text-7xl font-bold text-[#0a0a0a]">MT</div>}>
+            <div className="h-48 w-48">
+              <WebGLSphere variant="loader" />
             </div>
           </Suspense>
-          <p className="font-display text-sm uppercase tracking-[0.4em] text-muted">
-            Load Triargi
+
+          <p className="absolute bottom-12 font-display text-sm font-bold tracking-[0.5em] text-[#0a0a0a]">
+            LOAD TRIARGI
           </p>
-          <div className="mt-6 h-px w-48 overflow-hidden bg-border">
-            <motion.div className="h-full bg-accent" style={{ width: `${progress}%` }} />
-          </div>
-          <p className="mt-3 font-mono text-xs text-accent">{progress}%</p>
+
+          <p className="absolute bottom-6 font-mono text-xs text-[#0a0a0a]/60">{progress}%</p>
         </motion.div>
       )}
     </AnimatePresence>
