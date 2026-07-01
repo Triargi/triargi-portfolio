@@ -1,36 +1,151 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# triargi-portfolio
 
-## Getting Started
+Personal portfolio for **Muhammad Triargi**, a Campaign Performance and Growth Analytics professional with experience across e-commerce, retail, FMCG, and digital consumer businesses.
 
-First, run the development server:
+**Live site:** [triargi-portfolio.vercel.app](https://triargi-portfolio.vercel.app)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## Overview
+
+This project is a single-page portfolio built with Next.js. It presents professional experience, case studies, projects, skills, and contact details in a cinematic, performance-focused layout inspired by modern product marketing sites.
+
+The site is designed to communicate both core strengths (campaign performance, CRM lifecycle, analytics, and execution) and an active transition into applied AI workflows, product systems, and automation.
+
+---
+
+## Features
+
+- **Hero** — Headline, portrait, animated metrics, brand marquee, and primary CTAs
+- **Capabilities** — Four-pillar framework for campaign, analytics, tools, and product operations
+- **Experience timeline** — Work history with highlights and performance metrics
+- **Case studies** — Featured and supporting impact stories with measurable outcomes
+- **Projects** — Selected work across analytics, CRM, ML, and product operations
+- **Capability matrix** — Filterable skill categories including Applied AI & Automation
+- **Awards & credentials** — Recognition, programs, and certifications
+- **Contact** — Availability status, email, LinkedIn, Calendly, phone, and resume download
+
+### UX & interaction
+
+- Cinematic loading screen with boot progress
+- Smooth scrolling via Lenis
+- Framer Motion and GSAP-driven section reveals and micro-interactions
+- Custom cursor, magnetic buttons, and glow cards on desktop
+- Reduced-motion and mobile-friendly fallbacks
+- Below-fold lazy loading for performance
+
+---
+
+## Tech stack
+
+| Layer | Tools |
+| --- | --- |
+| Framework | [Next.js 16](https://nextjs.org/) (App Router) |
+| Language | TypeScript |
+| Styling | Tailwind CSS v4 |
+| Animation | Framer Motion, GSAP, Lenis |
+| 3D | React Three Fiber, Three.js |
+| Fonts | Inter, Space Grotesk, JetBrains Mono |
+| Deployment | Vercel |
+
+---
+
+## Project structure
+
+```text
+triargi-portfolio/
+├── public/
+│   ├── logo/           # Favicon and brand assets
+│   └── resume.pdf      # Downloadable resume
+├── src/
+│   ├── app/            # Next.js App Router pages and global styles
+│   ├── assets/         # Images, brand logos, portrait
+│   ├── components/     # UI sections and motion primitives
+│   │   └── home/       # Below-fold lazy-loaded sections
+│   ├── data/
+│   │   ├── resumeData.ts   # Primary content source (experience, skills, config)
+│   │   └── heroBrands.ts   # Brand marquee data
+│   ├── hooks/
+│   └── lib/            # Motion, scroll, and utility helpers
+└── package.json
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Most portfolio content lives in `src/data/resumeData.ts`. Update that file to change copy, experience, case studies, projects, skills, and site configuration without touching layout code.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Getting started
 
-## Learn More
+### Prerequisites
 
-To learn more about Next.js, take a look at the following resources:
+- Node.js 20+
+- npm, pnpm, yarn, or bun
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Install and run
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+git clone https://github.com/Triargi/triargi-portfolio.git
+cd triargi-portfolio
+npm install
+npm run dev
+```
 
-## Deploy on Vercel
+Open [http://localhost:3000](http://localhost:3000).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start development server |
+| `npm run build` | Create production build |
+| `npm run start` | Serve production build locally |
+| `npm run lint` | Run ESLint |
+
+---
+
+## Content management
+
+Key fields in `src/data/resumeData.ts`:
+
+- `siteConfig` — Name, title, contact links, resume URL
+- `availabilityPersona` — Open-to-work and AI-related availability copy
+- `experience` — Work history
+- `caseStudies` — Impact stories and metrics
+- `projects` — Project cards
+- `skillCategories` — Capability matrix tabs and skills
+- `capabilities` — What I Do section
+- `awards` — Awards, speaking, programs, education
+
+Replace `public/resume.pdf` when the resume file changes.
+
+---
+
+## Deployment
+
+The project is deployed on [Vercel](https://vercel.com). Pushes to the `main` branch trigger production deployments when the repository is connected to the Vercel project.
+
+Manual deploy:
+
+```bash
+npx vercel deploy --prod
+```
+
+Planned production domain: [muhammadtriargi.com](https://muhammadtriargi.com)
+
+---
+
+## Author
+
+**Muhammad Triargi**  
+Campaign Performance · CRM Lifecycle · Growth Analytics · Applied AI Workflows
+
+- Website: [triargi-portfolio.vercel.app](https://triargi-portfolio.vercel.app)
+- LinkedIn: [linkedin.com/in/muhammad-triargi](https://www.linkedin.com/in/muhammad-triargi/)
+- GitHub: [github.com/Triargi](https://github.com/Triargi)
+- Email: muhammadtriargi@gmail.com
+
+---
+
+## License
+
+Private repository. All rights reserved.
