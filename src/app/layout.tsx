@@ -23,13 +23,17 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://muhammadtriargi.com"),
-  title: "Muhammad Triargi — Growth & Product Strategist",
+  icons: {
+    icon: "/logo/mt-logo.svg",
+    apple: "/logo/mt-logo.svg",
+  },
+  title: "Muhammad Triargi | Campaign Performance & Growth Analytics",
   description:
-    "Growth & Product Strategist with 5+ years across e-commerce, retail, and FMCG. Scaling GMV, building product operations frameworks, and turning insights into execution-ready systems.",
+    "Campaign Performance Analyst with 5+ years across e-commerce, retail, FMCG, and digital consumer businesses. Open to growth roles and AI-related opportunities in product, operations, and workflow automation.",
   openGraph: {
-    title: "Muhammad Triargi — Growth & Product Strategist",
+    title: "Muhammad Triargi | Campaign Performance & Growth Analytics",
     description:
-      "Growth Strategy · Product Operations · Data Analytics · Performance Marketing",
+      "Campaign Performance • CRM & Lifecycle • Growth Analytics • Open to AI Product & Applied AI Workflows",
     type: "website",
   },
 };

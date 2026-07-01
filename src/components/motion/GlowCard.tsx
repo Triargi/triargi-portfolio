@@ -12,7 +12,7 @@ type GlowCardProps = {
   tiltIntensity?: number;
   cursorLabel?: string;
   onMouseEnter?: () => void;
-  dataCursor?: "card" | "link";
+  dataCursor?: "card" | "card-subtle" | "link";
 };
 
 export function GlowCard({

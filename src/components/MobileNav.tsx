@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { handleHashLinkClick } from "@/lib/scroll-nav";
 
 const links = [
   { label: "Home", href: "#hero", icon: HomeIcon },
@@ -13,26 +14,69 @@ const links = [
 
 export function MobileNav() {
   const [active, setActive] = useState("#hero");
+  const clickLockRef = useRef<string | null>(null);
+  const clickLockTimerRef = useRef<number | null>(null);
+
+  const setActiveFromClick = (href: string) => {
+    clickLockRef.current = href;
+    setActive(href);
+
+    if (clickLockTimerRef.current !== null) {
+      window.clearTimeout(clickLockTimerRef.current);
+    }
+    clickLockTimerRef.current = window.setTimeout(() => {
+      clickLockRef.current = null;
+      clickLockTimerRef.current = null;
+    }, 1400);
+  };
 
   useEffect(() => {
+    const ratios = new Map<string, number>();
+
+    const pickActive = () => {
+      if (clickLockRef.current) return;
+
+      let bestId = "";
+      let bestRatio = 0;
+
+      ratios.forEach((ratio, id) => {
+        if (ratio > bestRatio) {
+          bestRatio = ratio;
+          bestId = id;
+        }
+      });
+
+      if (bestId && bestRatio > 0) {
+        setActive(`#${bestId}`);
+      }
+    };
+
     const sections = links.map((l) => document.querySelector(l.href)).filter(Boolean);
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActive(`#${entry.target.id}`);
-          }
+          ratios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
         });
+        pickActive();
       },
-      { rootMargin: "-40% 0px -50% 0px" }
+      {
+        rootMargin: "-18% 0px -52% 0px",
+        threshold: [0, 0.1, 0.2, 0.35, 0.5, 0.65, 0.8, 1],
+      }
     );
     sections.forEach((s) => observer.observe(s!));
-    return () => observer.disconnect();
+
+    return () => {
+      observer.disconnect();
+      if (clickLockTimerRef.current !== null) {
+        window.clearTimeout(clickLockTimerRef.current);
+      }
+    };
   }, []);
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-background/90 backdrop-blur-xl lg:hidden">
-      <div className="flex items-center justify-around px-2 py-2">
+    <nav className="mobile-bottom-nav fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-background/90 backdrop-blur-xl lg:hidden">
+      <div className="mobile-bottom-nav__inner flex items-center justify-around px-2 py-2">
         {links.map((link) => {
           const isActive = active === link.href;
           const Icon = link.icon;
@@ -40,9 +84,13 @@ export function MobileNav() {
             <a
               key={link.href}
               href={link.href}
-              className={`flex flex-col items-center gap-0.5 rounded-lg px-3 py-1.5 transition-colors ${
+              className={`flex min-h-11 min-w-11 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-lg px-3 py-1.5 transition-colors ${
                 isActive ? "text-accent-cyan" : "text-muted"
               }`}
+              onClick={(e) => {
+                setActiveFromClick(link.href);
+                handleHashLinkClick(e, link.href);
+              }}
             >
               <Icon active={isActive} />
               <span className="font-mono text-[9px]">{link.label}</span>

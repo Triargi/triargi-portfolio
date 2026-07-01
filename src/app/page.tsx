@@ -1,18 +1,25 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { LoadingScreen } from "@/components/LoadingScreen";
-import { CustomCursor } from "@/components/CustomCursor";
 import { Navigation } from "@/components/Navigation";
+
+const CustomCursor = dynamic(
+  () => import("@/components/CustomCursor").then((m) => ({ default: m.CustomCursor })),
+  { ssr: false }
+);
 import { Hero } from "@/components/Hero";
-import { CapabilityCards } from "@/components/CapabilityCards";
-import { Timeline } from "@/components/Timeline";
-import { CaseStudies } from "@/components/CaseStudies";
-import { Projects } from "@/components/Projects";
-import { Skills } from "@/components/Skills";
-import { Awards } from "@/components/Awards";
-import { Contact } from "@/components/Contact";
+import {
+  Awards,
+  CapabilityCards,
+  CaseStudies,
+  Contact,
+  Projects,
+  Skills,
+  Timeline,
+} from "@/components/home/HomeBelowFold";
 import { MobileNav } from "@/components/MobileNav";
 import { EASE_CINEMATIC } from "@/lib/motion";
 
@@ -27,20 +34,23 @@ export default function Home() {
       {loaded && (
         <>
           <CustomCursor />
-          <Navigation />
+          <Navigation fromLoader />
           <motion.main
-            initial={reduced ? { opacity: 1 } : { opacity: 0, scale: 1.03, filter: "blur(12px)" }}
-            animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-            transition={{ duration: 0.9, ease: EASE_CINEMATIC }}
+            className="site-main"
+            initial={reduced ? { opacity: 1 } : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.05, ease: EASE_CINEMATIC }}
           >
-            <Hero />
-            <CapabilityCards />
-            <Timeline />
-            <CaseStudies />
-            <Projects />
-            <Skills />
-            <Awards />
-            <Contact />
+            <Hero fromLoader />
+            <div className="below-fold-section">
+              <CapabilityCards />
+              <Timeline />
+              <CaseStudies />
+              <Projects />
+              <Skills />
+              <Awards />
+              <Contact />
+            </div>
           </motion.main>
           <MobileNav />
         </>

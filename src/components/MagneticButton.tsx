@@ -7,8 +7,8 @@ import {
   useSpring,
   useReducedMotion,
 } from "framer-motion";
-import Link from "next/link";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
+import { handleHashLinkClick } from "@/lib/scroll-nav";
 
 type MagneticButtonProps = {
   children: ReactNode;
@@ -29,7 +29,7 @@ export function MagneticButton({
   external,
   fullWidth,
 }: MagneticButtonProps) {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLAnchorElement & HTMLButtonElement>(null);
   const reduced = useReducedMotion();
   const isDesktop = useIsDesktop();
   const x = useMotionValue(0);
@@ -37,13 +37,13 @@ export function MagneticButton({
   const springX = useSpring(x, { stiffness: 350, damping: 28 });
   const springY = useSpring(y, { stiffness: 350, damping: 28 });
 
-  const handleMove = (e: MouseEvent) => {
-    if (reduced || !isDesktop) return;
+  const handleMove = (e: MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => {
+    if (reduced || !isDesktop || variant === "ghost") return;
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
-    x.set((e.clientX - rect.left - rect.width / 2) * 0.25);
-    y.set((e.clientY - rect.top - rect.height / 2) * 0.25);
+    x.set((e.clientX - rect.left - rect.width / 2) * 0.22);
+    y.set((e.clientY - rect.top - rect.height / 2) * 0.22);
   };
 
   const handleLeave = () => {
@@ -51,50 +51,78 @@ export function MagneticButton({
     y.set(0);
   };
 
-  const base = `relative inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-medium transition-colors duration-300 ${fullWidth ? "w-full" : ""}`;
+  const widthClass = fullWidth
+    ? "flex w-full sm:inline-flex sm:w-auto"
+    : "inline-flex";
+
+  const base = `cta-btn relative ${widthClass} cursor-pointer items-center justify-center gap-2 rounded-xl text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background`;
+
   const variants = {
-    primary:
-      "bg-accent-blue text-background hover:bg-accent-cyan hover:shadow-[0_0_32px_rgba(0,194,255,0.3)]",
-    outline:
-      "border border-border bg-glass text-foreground hover:border-accent-blue/50 hover:text-accent-cyan",
-    ghost: "text-muted hover:text-accent-cyan",
+    primary: "cta-btn--primary px-6 py-3.5 text-background",
+    outline: "cta-btn--outline px-6 py-3.5 text-foreground",
+    ghost: "cta-btn--ghost group/ghost px-4 py-3.5 text-muted",
   };
 
-  const inner = (
-    <motion.div
-      ref={ref}
-      data-magnetic
-      data-cursor="button"
-      onMouseMove={handleMove}
-      onMouseLeave={handleLeave}
-      style={isDesktop && !reduced ? { x: springX, y: springY } : undefined}
-      className={`${base} ${variants[variant]} ${className}`}
-      whileTap={{ scale: 0.96 }}
-      transition={{ type: "spring", stiffness: 450, damping: 28 }}
-    >
-      {children}
-    </motion.div>
-  );
+  const hoverMotion =
+    variant === "primary"
+      ? { y: -3, scale: 1.02 }
+      : variant === "outline"
+        ? { y: -2, scale: 1.01 }
+        : undefined;
+
+  const motionProps = {
+    ref,
+    "data-magnetic": true,
+    "data-cursor": "button" as const,
+    onMouseMove: handleMove,
+    onMouseLeave: handleLeave,
+    style:
+      isDesktop && !reduced && variant !== "ghost"
+        ? { x: springX, y: springY }
+        : undefined,
+    className: `${base} ${variants[variant]} ${className}`,
+    whileHover: reduced || !isDesktop ? undefined : hoverMotion,
+    whileTap: variant === "ghost" ? undefined : { scale: 0.97 },
+    transition: { type: "spring" as const, stiffness: 450, damping: 28 },
+  };
+
+  const isHash = href?.startsWith("#");
+  const isExternal =
+    Boolean(external) || href?.startsWith("http") || href?.startsWith("mailto");
 
   if (href) {
-    if (external || href.startsWith("http") || href.startsWith("mailto")) {
+    if (isExternal) {
       return (
-        <a
+        <motion.a
+          {...motionProps}
           href={href}
           target={external ? "_blank" : undefined}
           rel={external ? "noopener noreferrer" : undefined}
-          className={fullWidth ? "block w-full" : ""}
         >
-          {inner}
-        </a>
+          {children}
+        </motion.a>
       );
     }
-    return <Link href={href}>{inner}</Link>;
+
+    return (
+      <motion.a
+        {...motionProps}
+        href={href}
+        onClick={(e) => {
+          if (isHash) {
+            handleHashLinkClick(e, href);
+          }
+          onClick?.();
+        }}
+      >
+        {children}
+      </motion.a>
+    );
   }
 
   return (
-    <button type="button" onClick={onClick} className="border-0 bg-transparent p-0">
-      {inner}
-    </button>
+    <motion.button {...motionProps} type="button" onClick={onClick}>
+      {children}
+    </motion.button>
   );
 }

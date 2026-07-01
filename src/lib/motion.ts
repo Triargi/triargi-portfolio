@@ -1,4 +1,4 @@
-/** Shared easing & spring presets — premium SaaS feel */
+/** Shared easing & spring presets: premium SaaS feel */
 export const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
 export const EASE_IN_OUT = [0.65, 0, 0.35, 1] as const;
 export const EASE_CINEMATIC = [0.22, 1, 0.36, 1] as const;
@@ -10,6 +10,16 @@ export const springCursor = { type: "spring" as const, stiffness: 500, damping: 
 export const revealVariants = {
   hidden: { opacity: 0, y: 32, filter: "blur(10px)" },
   visible: { opacity: 1, y: 0, filter: "blur(0px)" },
+};
+
+/** GPU-friendly reveal: opacity + translate only (hero / LCP paths) */
+export const fadeRevealVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, ease: EASE_CINEMATIC },
+  },
 };
 
 export const staggerContainer = {
@@ -24,5 +34,14 @@ export const staggerItem = {
     y: 0,
     filter: "blur(0px)",
     transition: { duration: 0.55, ease: EASE_CINEMATIC },
+  },
+};
+
+export const staggerItemFade = {
+  hidden: { opacity: 0, y: 12 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.48, ease: EASE_CINEMATIC },
   },
 };

@@ -24,7 +24,7 @@ export const navLinks = [
 ];
 
 export const socials = [
-  { label: "LinkedIn", href: "https://linkedin.com/in/muhammad-triargi/" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/muhammad-triargi/" },
   { label: "GitHub", href: "https://github.com/Triargi" },
   { label: "Threads", href: "https://www.threads.com/@mtriargi" },
   { label: "Email", href: "mailto:muhammadtriargi@gmail.com" },
@@ -40,7 +40,7 @@ export const heroTools = ["Cursor", "ChatGPT", "n8n", "Vercel", "GitHub", "Figma
 
 export const about = {
   headline: "Developer with a Business Mindset",
-  bio: "Geodesy engineer turned growth strategist, now building for the web. I bring 5+ years of e-commerce, FMCG, and product operations experience — plus a relentless obsession with AI, automation, and interfaces that actually convert.",
+  bio: "Geodesy engineer turned growth strategist, now building for the web. I bring 5+ years of e-commerce, FMCG, and product operations experience, plus a relentless obsession with AI, automation, and interfaces that actually convert.",
   skills: [
     "React & Next.js development",
     "AI automation (n8n, Cursor, LLMs)",
@@ -51,17 +51,17 @@ export const about = {
 };
 
 export const experience = [
-  { period: "2024 — Present", role: "Growth & Performance Marketing Manager", company: "Jiwa Group" },
-  { period: "2022 — 2024", role: "Campaign & Growth Lead", company: "Tokopedia" },
-  { period: "2021 — 2022", role: "Marketing Specialist", company: "ByteDance (TikTok)" },
-  { period: "2020 — 2021", role: "Founder", company: "Freusa" },
-  { period: "2016 — 2020", role: "B.Eng Geodesy & Geomatics", company: "Institut Teknologi Bandung" },
+  { period: "2024 to Present", role: "Growth & Performance Marketing Manager", company: "Jiwa Group" },
+  { period: "2022 to 2024", role: "Campaign & Growth Lead", company: "Tokopedia" },
+  { period: "2021 to 2022", role: "Marketing Specialist", company: "ByteDance (TikTok)" },
+  { period: "2020 to 2021", role: "Founder", company: "Freusa" },
+  { period: "2016 to 2020", role: "B.Eng Geodesy & Geomatics", company: "Institut Teknologi Bandung" },
 ];
 
 export const services = [
   {
     title: "Web Development",
-    desc: "Fast, responsive sites and apps with React, Next.js, and TypeScript — built to impress clients and convert users.",
+    desc: "Fast, responsive sites and apps with React, Next.js, and TypeScript, built to impress clients and convert users.",
     icon: "code",
   },
   {
@@ -83,7 +83,7 @@ export const services = [
 
 export const projects = [
   {
-    title: "Portfolio v4 — Argi",
+    title: "Portfolio v4: Argi",
     desc: "Cinematic personal brand site with GSAP scroll choreography and fluid motion design.",
     tags: ["NEXT.JS", "GSAP", "FRAMER"],
     image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900&q=80",
@@ -135,7 +135,7 @@ export const workflow = [
 ];
 
 export const testimonial = {
-  quote: "Argi brings a rare mix of business acumen and technical execution. He doesn't just build — he thinks about conversion, growth, and the full user journey.",
+  quote: "Argi brings a rare mix of business acumen and technical execution. He doesn't just build; he thinks about conversion, growth, and the full user journey.",
   author: "Collaborator",
   role: "Product Lead, E-Commerce",
 };

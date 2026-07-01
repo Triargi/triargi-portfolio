@@ -1,34 +1,29 @@
 "use client";
 
 import { type ReactNode } from "react";
-import { motion } from "framer-motion";
-import { capabilities } from "@/data/resumeData";
+import { motion, useReducedMotion } from "framer-motion";
+import { capabilities, capabilityFrameworkSteps } from "@/data/resumeData";
 import { SectionReveal } from "./SectionReveal";
 import { GlowCard } from "./motion/GlowCard";
-import { EASE_CINEMATIC } from "@/lib/motion";
+import { EASE_CINEMATIC, staggerItemFade } from "@/lib/motion";
 
-function AnimatedIcon({ children, color }: { children: ReactNode; color: string }) {
+function AnimatedIcon({ children }: { children: ReactNode }) {
   return (
-    <motion.div
-      className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl"
-      style={{ background: `${color}15`, color }}
-      whileHover={{ scale: 1.05 }}
-      transition={{ type: "spring", stiffness: 400, damping: 25 }}
-    >
+    <div className="capability-card__icon flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/[0.06] text-accent-cyan">
       <motion.div
-        initial={{ opacity: 0.7 }}
+        initial={{ opacity: 0.75 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
       >
         {children}
       </motion.div>
-    </motion.div>
+    </div>
   );
 }
 
 const icons: Record<string, ReactNode> = {
-  growth: (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-6 w-6">
+  campaign: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-5 w-5">
       <motion.path
         d="M3 17l6-6 4 4 8-10"
         strokeLinecap="round"
@@ -50,9 +45,13 @@ const icons: Record<string, ReactNode> = {
     </svg>
   ),
   product: (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-6 w-6">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-5 w-5">
       <motion.rect
-        x="3" y="3" width="18" height="18" rx="2"
+        x="3"
+        y="3"
+        width="18"
+        height="18"
+        rx="2"
         initial={{ pathLength: 0 }}
         whileInView={{ pathLength: 1 }}
         viewport={{ once: true }}
@@ -68,8 +67,8 @@ const icons: Record<string, ReactNode> = {
       />
     </svg>
   ),
-  data: (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-6 w-6">
+  analytics: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-5 w-5">
       <path d="M4 19V5M4 19h16" strokeLinecap="round" />
       {[12, 8, 14].map((h, i) => (
         <motion.rect
@@ -79,6 +78,7 @@ const icons: Record<string, ReactNode> = {
           width="3"
           height={h}
           rx="0.5"
+          className={i === 1 ? "capability-icon__bar-hint" : undefined}
           initial={{ scaleY: 0 }}
           whileInView={{ scaleY: 1 }}
           viewport={{ once: true }}
@@ -88,11 +88,35 @@ const icons: Record<string, ReactNode> = {
       ))}
     </svg>
   ),
-  execution: (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-6 w-6">
-      <motion.circle cx="12" cy="6" r="2.5" initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.1 }} />
-      <motion.circle cx="5" cy="18" r="2.5" initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.2 }} />
-      <motion.circle cx="19" cy="18" r="2.5" initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.3 }} />
+  tools: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-5 w-5">
+      <motion.circle
+        cx="12"
+        cy="6"
+        r="2.5"
+        initial={{ scale: 0 }}
+        whileInView={{ scale: 1 }}
+        viewport={{ once: true }}
+        transition={{ delay: 0.1 }}
+      />
+      <motion.circle
+        cx="5"
+        cy="18"
+        r="2.5"
+        initial={{ scale: 0 }}
+        whileInView={{ scale: 1 }}
+        viewport={{ once: true }}
+        transition={{ delay: 0.2 }}
+      />
+      <motion.circle
+        cx="19"
+        cy="18"
+        r="2.5"
+        initial={{ scale: 0 }}
+        whileInView={{ scale: 1 }}
+        viewport={{ once: true }}
+        transition={{ delay: 0.3 }}
+      />
       <motion.path
         d="M12 8.5v3M9.5 14l-3 2M14.5 14l3 2"
         strokeLinecap="round"
@@ -105,6 +129,57 @@ const icons: Record<string, ReactNode> = {
   ),
 };
 
+function FrameworkPipeline() {
+  const reduced = useReducedMotion();
+
+  if (reduced) {
+    return (
+      <div className="capability-framework mt-8 flex flex-wrap items-center gap-2">
+        {capabilityFrameworkSteps.map((item) => (
+          <span key={item.step} className="capability-framework__chip">
+            <span className="capability-framework__step-num">{item.step}</span>
+            {item.label}
+          </span>
+        ))}
+      </div>
+    );
+  }
+
+  return (
+    <motion.div
+      className="capability-framework mt-8"
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, margin: "-40px" }}
+      variants={{
+        hidden: {},
+        visible: { transition: { staggerChildren: 0.07, delayChildren: 0.12 } },
+      }}
+    >
+      <div className="capability-framework__track">
+        {capabilityFrameworkSteps.map((item, i) => (
+          <motion.div
+            key={item.step}
+            className="capability-framework__item"
+            variants={staggerItemFade}
+          >
+            <span className="capability-framework__chip">
+              <span className="capability-framework__step-num">{item.step}</span>
+              {item.label}
+            </span>
+            {i < capabilityFrameworkSteps.length - 1 && (
+              <span className="capability-framework__connector" aria-hidden>
+                <span className="capability-framework__connector-line" />
+                <span className="capability-framework__connector-arrow">→</span>
+              </span>
+            )}
+          </motion.div>
+        ))}
+      </div>
+    </motion.div>
+  );
+}
+
 function CapabilityCard({
   cap,
   index,
@@ -112,24 +187,51 @@ function CapabilityCard({
   cap: (typeof capabilities)[0];
   index: number;
 }) {
+  const reduced = useReducedMotion();
+
   return (
-    <GlowCard tilt tiltIntensity={6} glowColor="cyan" dataCursor="card" className="rounded-2xl">
+    <GlowCard
+      tilt
+      tiltIntensity={4}
+      glowColor="cyan"
+      dataCursor="card-subtle"
+      className="capability-card-wrap h-full rounded-2xl"
+    >
       <motion.div
-        className="glass-card relative overflow-hidden rounded-2xl p-6 md:p-8"
-        initial={{ opacity: 0, y: 36, filter: "blur(10px)" }}
-        whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+        className="capability-card glass-card group relative flex h-full flex-col overflow-hidden rounded-2xl p-5 md:p-6"
+        initial={reduced ? false : { opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-50px" }}
-        transition={{ delay: index * 0.08, duration: 0.65, ease: EASE_CINEMATIC }}
+        transition={{ delay: 0.15 + index * 0.08, duration: 0.6, ease: EASE_CINEMATIC }}
       >
-        <AnimatedIcon color={cap.color}>{icons[cap.id]}</AnimatedIcon>
-        <h3 className="font-heading text-lg font-semibold text-foreground">{cap.title}</h3>
-        <p className="mt-3 text-sm leading-relaxed text-muted transition-colors duration-300 group-hover:text-foreground/85">
+        <div className="capability-card__sheen" aria-hidden />
+        <div className="capability-card__pattern" aria-hidden />
+        <div className="capability-card__corner-glow" aria-hidden />
+
+        <span className="capability-card__number font-mono text-[10px] font-medium tracking-[0.2em] text-accent-cyan/45">
+          {cap.step}
+        </span>
+
+        <div className="mt-3 flex items-start gap-3">
+          <AnimatedIcon>{icons[cap.id]}</AnimatedIcon>
+          <div className="min-w-0 flex-1">
+            <h3 className="font-heading text-base font-semibold leading-snug text-foreground md:text-[1.05rem]">
+              {cap.title}
+            </h3>
+          </div>
+        </div>
+
+        <p className="capability-card__copy mt-3 flex-1 text-sm leading-relaxed text-muted transition-colors duration-300 group-hover:text-foreground/82">
           {cap.description}
         </p>
-        <div
-          className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-25"
-          style={{ background: cap.color }}
-        />
+
+        <div className="mt-5 flex flex-wrap gap-2 border-t border-border/70 pt-5">
+          {cap.chips.map((chip) => (
+            <span key={chip} className="capability-chip">
+              {chip}
+            </span>
+          ))}
+        </div>
       </motion.div>
     </GlowCard>
   );
@@ -137,20 +239,22 @@ function CapabilityCard({
 
 export function CapabilityCards() {
   return (
-    <section id="about" className="section-padding relative bg-soft-bg">
+    <section id="about" className="capabilities-section section-padding relative bg-soft-bg">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <SectionReveal>
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent-cyan">What I Do</p>
-          <h2 className="mt-3 font-heading text-3xl font-bold md:text-4xl">
-            Capabilities that drive measurable growth
+          <h2 className="mt-3 max-w-3xl font-heading text-3xl font-bold leading-tight text-balance md:text-4xl lg:max-w-[45rem]">
+            How I Turn Business Problems Into Growth Systems
           </h2>
           <p className="mt-4 max-w-2xl text-muted">
-            From strategy to execution — building systems that connect business goals with
-            product, data, and cross-functional delivery.
+            I connect strategy, product operations, data, and cross-functional execution into systems
+            that help teams move from scattered initiatives to measurable outcomes.
           </p>
         </SectionReveal>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:gap-6">
+        <FrameworkPipeline />
+
+        <div className="mt-10 grid items-stretch gap-5 sm:grid-cols-2 lg:mt-12">
           {capabilities.map((cap, i) => (
             <CapabilityCard key={cap.id} cap={cap} index={i} />
           ))}

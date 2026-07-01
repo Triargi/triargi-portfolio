@@ -10,7 +10,38 @@ import {
 } from "framer-motion";
 import { springCursor } from "@/lib/motion";
 
-type CursorState = "default" | "hover" | "card" | "button";
+type CursorState = "default" | "nav" | "button" | "card" | "card-subtle";
+
+const CURSOR = {
+  default: { dot: 5, ring: 26, ringOpacity: 0.38, glow: 72, glowOpacity: 0.09 },
+  nav: { dot: 5, ring: 0, ringOpacity: 0, glow: 0, glowOpacity: 0 },
+  button: { dot: 6, ring: 16, ringOpacity: 0.28, glow: 36, glowOpacity: 0.05 },
+  card: { dot: 6, ring: 34, ringOpacity: 0.45, glow: 100, glowOpacity: 0.12 },
+  "card-subtle": { dot: 0, ring: 0, ringOpacity: 0, glow: 88, glowOpacity: 0.035 },
+} as const;
+
+function resolveCursorState(el: Element): { state: CursorState; label: string } {
+  const cursorType = el.getAttribute("data-cursor");
+  const cursorLabel = el.getAttribute("data-cursor-label") ?? "";
+
+  if (cursorLabel) return { state: "card", label: cursorLabel };
+
+  if (cursorType === "nav" || el.classList.contains("nav-link")) {
+    return { state: "nav", label: "" };
+  }
+
+  if (cursorType === "button" || el.hasAttribute("data-magnetic")) {
+    return { state: "button", label: "" };
+  }
+
+  if (cursorType === "card") return { state: "card", label: "" };
+
+  if (cursorType === "card-subtle") return { state: "card-subtle", label: "" };
+
+  if (el.matches("a, button")) return { state: "button", label: "" };
+
+  return { state: "default", label: "" };
+}
 
 export function CustomCursor() {
   const [visible, setVisible] = useState(false);
@@ -40,8 +71,7 @@ export function CustomCursor() {
       const target = e.target as HTMLElement;
       const el =
         target.closest("[data-cursor-label]") ??
-        target.closest("[data-cursor='card']") ??
-        target.closest("[data-cursor='button']") ??
+        target.closest("[data-cursor]") ??
         target.closest("[data-magnetic]") ??
         target.closest("a, button");
 
@@ -51,22 +81,9 @@ export function CustomCursor() {
         return;
       }
 
-      const cursorType = el.getAttribute("data-cursor");
-      const cursorLabel = el.getAttribute("data-cursor-label");
-
-      if (cursorLabel) {
-        setState("card");
-        setLabel(cursorLabel);
-      } else if (cursorType === "button" || el.hasAttribute("data-magnetic")) {
-        setState("button");
-        setLabel("");
-      } else if (cursorType === "card") {
-        setState("card");
-        setLabel("");
-      } else {
-        setState("hover");
-        setLabel("");
-      }
+      const resolved = resolveCursorState(el);
+      setState(resolved.state);
+      setLabel(resolved.label);
     };
 
     const onLeave = () => setVisible(false);
@@ -83,69 +100,75 @@ export function CustomCursor() {
 
   if (!isDesktop || reduced) return null;
 
-  const sizes = {
-    default: 12,
-    hover: 28,
-    card: label ? 56 : 36,
-    button: 40,
-  };
-  const size = sizes[state];
+  const cfg = CURSOR[state];
+  const showRing = cfg.ring > 0 && !label;
+  const showGlow = cfg.glow > 0;
 
   return (
     <>
+      {showGlow && (
+        <motion.div
+          className="pointer-events-none fixed top-0 left-0 z-[9997]"
+          style={{ x: springX, y: springY }}
+          animate={{ opacity: visible ? cfg.glowOpacity : 0 }}
+          transition={{ duration: 0.2 }}
+        >
+          <motion.div
+            className={`-translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-cyan ${
+              state === "card-subtle" ? "blur-3xl" : "blur-2xl"
+            }`}
+            animate={{ width: cfg.glow, height: cfg.glow }}
+            transition={{ type: "spring", stiffness: 320, damping: 32 }}
+          />
+        </motion.div>
+      )}
+
       <motion.div
         className="pointer-events-none fixed top-0 left-0 z-[9998]"
         style={{ x: springX, y: springY }}
         animate={{ opacity: visible ? 1 : 0 }}
         transition={{ duration: 0.15 }}
       >
-        <motion.div
-          className="-translate-x-1/2 -translate-y-1/2 flex items-center justify-center rounded-full border backdrop-blur-sm"
-          animate={{
-            width: size,
-            height: label ? 28 : size,
-            borderColor:
-              state === "card"
-                ? "rgba(182,255,59,0.6)"
-                : state === "button"
-                  ? "rgba(0,194,255,0.8)"
-                  : "rgba(0,194,255,0.5)",
-            backgroundColor:
-              state === "default" ? "rgba(0,194,255,0.15)" : "rgba(5,7,10,0.75)",
-          }}
-          transition={{ type: "spring", stiffness: 400, damping: 30 }}
-          style={{ padding: label ? "0 12px" : 0 }}
-        >
-          <AnimatePresence mode="wait">
-            {label && (
-              <motion.span
-                key={label}
-                className="font-mono text-[9px] uppercase tracking-wider text-accent-lime whitespace-nowrap"
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.8 }}
-                transition={{ duration: 0.15 }}
-              >
-                {label}
-              </motion.span>
-            )}
-          </AnimatePresence>
-        </motion.div>
-      </motion.div>
+        {showRing && (
+          <motion.div
+            className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full border bg-transparent"
+            animate={{
+              width: cfg.ring,
+              height: cfg.ring,
+              borderColor: `rgba(0, 194, 255, ${cfg.ringOpacity})`,
+            }}
+            transition={{ type: "spring", stiffness: 420, damping: 34 }}
+          />
+        )}
 
-      <motion.div
-        className="pointer-events-none fixed top-0 left-0 z-[9997]"
-        style={{ x: springX, y: springY }}
-        animate={{ opacity: visible ? 0.1 : 0 }}
-      >
-        <motion.div
-          className="-translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-blue blur-3xl"
-          animate={{
-            width: state === "default" ? 80 : 120,
-            height: state === "default" ? 80 : 120,
-          }}
-          transition={{ type: "spring", stiffness: 300, damping: 30 }}
-        />
+        {cfg.dot > 0 && (
+          <motion.div
+            className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-cyan shadow-[0_0_10px_rgba(0,194,255,0.55)]"
+            animate={{
+              width: cfg.dot,
+              height: cfg.dot,
+              opacity: state === "nav" ? 0.85 : 1,
+            }}
+            transition={{ type: "spring", stiffness: 500, damping: 36 }}
+          />
+        )}
+
+        <AnimatePresence mode="wait">
+          {label && (
+            <motion.div
+              key={label}
+              className="absolute left-3 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-accent-lime/40 bg-background/90 px-2.5 py-1 backdrop-blur-sm"
+              initial={{ opacity: 0, x: -4 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -4 }}
+              transition={{ duration: 0.15 }}
+            >
+              <span className="font-mono text-[9px] uppercase tracking-wider text-accent-lime">
+                {label}
+              </span>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </motion.div>
     </>
   );

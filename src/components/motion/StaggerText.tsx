@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { EASE_CINEMATIC, staggerContainer, staggerItem } from "@/lib/motion";
+import { EASE_CINEMATIC, staggerContainer, staggerItemFade } from "@/lib/motion";
 import type { ReactNode } from "react";
 
 type StaggerTextProps = {
@@ -50,9 +50,8 @@ export function StaggerText({
         {words.map(({ word, highlight }, i) => (
           <motion.span
             key={`${word}-${i}`}
-            variants={staggerItem}
+            variants={staggerItemFade}
             className="inline-block mr-[0.28em] last:mr-0"
-            style={{ willChange: "transform, opacity, filter" }}
           >
             {highlight ? <span className="text-gradient-cyan">{word}</span> : word}
           </motion.span>
@@ -78,9 +77,9 @@ export function BlurReveal({
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 24, filter: "blur(12px)" }}
-      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      transition={{ duration: 0.7, delay, ease: EASE_CINEMATIC }}
+      initial={{ opacity: 0, y: 18 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, delay, ease: EASE_CINEMATIC }}
     >
       {children}
     </motion.div>
