@@ -8,8 +8,8 @@ export const springSoft = { type: "spring" as const, stiffness: 200, damping: 28
 export const springCursor = { type: "spring" as const, stiffness: 500, damping: 38 };
 
 export const revealVariants = {
-  hidden: { opacity: 0, y: 32, filter: "blur(10px)" },
-  visible: { opacity: 1, y: 0, filter: "blur(0px)" },
+  hidden: { opacity: 0, y: 32 },
+  visible: { opacity: 1, y: 0 },
 };
 
 /** GPU-friendly reveal: opacity + translate only (hero / LCP paths) */
@@ -28,11 +28,10 @@ export const staggerContainer = {
 };
 
 export const staggerItem = {
-  hidden: { opacity: 0, y: 20, filter: "blur(8px)" },
+  hidden: { opacity: 0, y: 20 },
   visible: {
     opacity: 1,
     y: 0,
-    filter: "blur(0px)",
     transition: { duration: 0.55, ease: EASE_CINEMATIC },
   },
 };

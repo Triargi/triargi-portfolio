@@ -1,38 +1,34 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import Lenis from "lenis";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useEffect, type ReactNode } from "react";
+import { MotionConfig } from "framer-motion";
 import { setLenisInstance } from "@/lib/scroll-nav";
 
-gsap.registerPlugin(ScrollTrigger);
+const WANTS_SMOOTH = "(pointer: fine) and (prefers-reduced-motion: no-preference)";
 
-export function SmoothScroll({ children }: { children: React.ReactNode }) {
-  const lenisRef = useRef<Lenis | null>(null);
-
+/** Smooth wheel scrolling for mouse users; phones keep their native scrolling. */
+export function SmoothScroll({ children }: { children: ReactNode }) {
   useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
+    if (!window.matchMedia(WANTS_SMOOTH).matches) return;
+
+    let cancelled = false;
+    let destroy: (() => void) | undefined;
+
+    import("lenis").then(({ default: Lenis }) => {
+      if (cancelled) return;
+      const lenis = new Lenis({ autoRaf: true, duration: 1, smoothWheel: true });
+      setLenisInstance(lenis);
+      destroy = () => {
+        setLenisInstance(null);
+        lenis.destroy();
+      };
     });
 
-    lenisRef.current = lenis;
-    setLenisInstance(lenis);
-    lenis.on("scroll", ScrollTrigger.update);
-
-    const raf = (time: number) => {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    };
-    requestAnimationFrame(raf);
-
     return () => {
-      setLenisInstance(null);
-      lenis.destroy();
+      cancelled = true;
+      destroy?.();
     };
   }, []);
 
-  return <>{children}</>;
+  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
 }

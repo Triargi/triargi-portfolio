@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion, useMotionValue, useTransform, type MotionValue } from "framer-motion";
+import { motion, useMotionValue, useTransform, type MotionValue } from "framer-motion";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import type { StaticImageData } from "next/image";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 
@@ -13,14 +14,12 @@ type PortraitFrameProps = {
 };
 
 /** Display width caps: Next/Image serves optimized sizes below native resolution */
-const DESKTOP_MAX_W = 580;
-const MOBILE_MAX_W = 300;
+const MAX_W = 580;
 const PORTRAIT_QUALITY = 82;
 
 export function PortraitFrame({ src, alt, mouseX, mouseY }: PortraitFrameProps) {
   const reduced = useReducedMotion();
   const isDesktop = useIsDesktop();
-  const maxW = isDesktop ? DESKTOP_MAX_W : MOBILE_MAX_W;
 
   const fallbackX = useMotionValue(0);
   const fallbackY = useMotionValue(0);
@@ -29,7 +28,7 @@ export function PortraitFrame({ src, alt, mouseX, mouseY }: PortraitFrameProps) 
   const parallaxX = useTransform(sourceX, [-1, 1], [-3, 3]);
   const parallaxY = useTransform(sourceY, [-1, 1], [-2, 2]);
 
-  const displayW = maxW;
+  const displayW = MAX_W;
   const displayH = Math.round((src.height / src.width) * displayW);
 
   return (
@@ -74,16 +73,13 @@ export function PortraitFrame({ src, alt, mouseX, mouseY }: PortraitFrameProps) 
           <motion.div
             className="relative overflow-visible max-lg:translate-x-0 max-lg:translate-y-0 lg:-translate-x-[4%] lg:-translate-y-[3.5%]"
             style={{
-              maxWidth: maxW,
+              maxWidth: MAX_W,
               width: "100%",
               x: isDesktop && !reduced ? parallaxX : 0,
               y: isDesktop && !reduced ? parallaxY : 0,
             }}
           >
-            <motion.div
-              animate={reduced || !isDesktop ? {} : { y: [0, -4, 0] }}
-              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-            >
+            <div>
               {/* Cyan rim glow: behind face/shoulders, not hair crown */}
               <div
                 className="pointer-events-none absolute left-[48%] top-[46%] z-0 size-44 -translate-x-1/2 -translate-y-1/2 rounded-full sm:size-48"
@@ -111,13 +107,14 @@ export function PortraitFrame({ src, alt, mouseX, mouseY }: PortraitFrameProps) 
                   alt={alt}
                   width={displayW}
                   height={displayH}
-                  priority
+                  preload
+                  fetchPriority="high"
                   quality={PORTRAIT_QUALITY}
                   className="hero-portrait-image h-full w-full bg-transparent object-contain object-top"
-                  sizes={`(max-width: 1024px) ${MOBILE_MAX_W}px, ${DESKTOP_MAX_W}px`}
+                  sizes={`(max-width: 639px) 300px, (max-width: 1023px) 360px, ${MAX_W}px`}
                 />
               </div>
-            </motion.div>
+            </div>
           </motion.div>
         </div>
       </div>

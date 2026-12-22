@@ -33,11 +33,11 @@ function ContactRow({
       href={href}
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
-      className="group/contact-row flex cursor-pointer items-center gap-3 rounded-xl border border-transparent px-3 py-2.5 transition-all duration-300 hover:border-accent-cyan/20 hover:bg-accent-cyan/[0.04] hover:shadow-[0_0_0_1px_rgba(0,194,255,0.05),0_8px_24px_rgba(0,194,255,0.04)]"
+      className="group/contact-row flex cursor-pointer items-center gap-3 rounded-xl border border-transparent px-3 py-2.5 transition duration-300 hover:border-accent-cyan/20 hover:bg-accent-cyan/[0.04] hover:shadow-[0_0_0_1px_rgba(0,194,255,0.05),0_8px_24px_rgba(0,194,255,0.04)]"
       data-cursor="link"
     >
       <span
-        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border/80 bg-background/40 transition-all duration-300 group-hover/contact-row:border-accent-cyan/35 group-hover/contact-row:shadow-[0_0_14px_rgba(0,194,255,0.1)] ${
+        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border/80 bg-background/40 transition duration-300 group-hover/contact-row:border-accent-cyan/35 group-hover/contact-row:shadow-[0_0_14px_rgba(0,194,255,0.1)] ${
           brandIcon
             ? "group-hover/contact-row:bg-background/55"
             : "text-accent-cyan/85 group-hover/contact-row:bg-accent-cyan/[0.08] group-hover/contact-row:text-accent-cyan"
@@ -46,7 +46,7 @@ function ContactRow({
         {icon}
       </span>
       <span className="min-w-0 flex-1 text-left">
-        <span className="contact-row-label block text-[10px] font-medium tracking-[0.08em] text-muted/70 transition-colors duration-300 group-hover/contact-row:text-muted/85">
+        <span className="contact-row-label block text-[10px] font-medium tracking-[0.08em] text-muted/80 transition-colors duration-300 group-hover/contact-row:text-muted/85">
           {label}
         </span>
         <span className="contact-safe-text contact-row-value mt-0.5 block text-sm text-foreground/90 transition-colors duration-300 group-hover/contact-row:text-accent-cyan">
@@ -54,7 +54,7 @@ function ContactRow({
         </span>
       </span>
       <span
-        className="shrink-0 translate-x-[-3px] text-accent-cyan/0 transition-all duration-300 group-hover/contact-row:translate-x-0 group-hover/contact-row:text-accent-cyan/55"
+        className="shrink-0 translate-x-[-3px] text-accent-cyan/0 transition duration-300 group-hover/contact-row:translate-x-0 group-hover/contact-row:text-accent-cyan/55"
         aria-hidden
       >
         <svg viewBox="0 0 16 16" fill="none" className="h-3.5 w-3.5" stroke="currentColor" strokeWidth="1.5">
@@ -92,20 +92,20 @@ export function Contact() {
               <p className="contact-safe-text mt-3 text-sm text-muted/80">
                 {availabilityPersona.contactReach}
               </p>
-              <p className="contact-safe-text mt-2 text-sm text-muted/72">
+              <p className="contact-safe-text mt-2 text-sm text-muted/80">
                 {availabilityPersona.contactLocationNote}
               </p>
             </SectionReveal>
 
             <motion.div
-              initial={{ opacity: 0, y: 28, filter: "blur(8px)" }}
-              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.65, ease: EASE_CINEMATIC }}
             >
               <GlowCard tilt={false} glowColor="cyan" dataCursor="card-subtle" className="rounded-2xl">
                 <div className="glass-card rounded-2xl border border-accent-cyan/10 p-5 md:p-6">
-                  <p className="contact-card-heading mb-3 font-mono text-[10px] uppercase tracking-[0.22em] text-muted/65">
+                  <p className="contact-card-heading mb-3 font-mono text-[10px] uppercase tracking-[0.22em] text-muted/80">
                     Availability
                   </p>
                   <ul className="mb-5 flex flex-wrap gap-2">
@@ -202,30 +202,20 @@ export function Contact() {
               </GlowCard>
             </motion.div>
           </div>
-
-          <motion.p
-            className="contact-safe-text mt-9 text-center font-mono text-[11px] tracking-[0.08em] text-muted/72 lg:mt-10"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2, duration: 0.5, ease: EASE_CINEMATIC }}
-          >
-            Thanks for reading.
-          </motion.p>
         </div>
       </section>
 
       <footer className="border-t border-border py-8 pb-24 lg:pb-8">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 text-center md:flex-row md:px-8 md:text-left">
-          <p className="contact-safe-text text-sm text-muted">
+          <p className="contact-safe-text text-sm text-muted" suppressHydrationWarning>
             &copy; {new Date().getFullYear()} {siteConfig.name}
           </p>
-          <p className="contact-safe-text text-xs text-muted/70">
-            Campaign Performance · CRM Lifecycle · Applied AI Workflows · Data-Driven Execution
+          <p className="contact-safe-text text-xs text-muted/80">
+            Growth Marketing · Go-To-Market · AI Automation
           </p>
           <a
             href="#hero"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted transition-colors hover:border-accent-cyan hover:text-accent-cyan"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-border text-muted transition-colors hover:border-accent-cyan hover:text-accent-cyan"
             aria-label="Back to top"
             data-magnetic
           >

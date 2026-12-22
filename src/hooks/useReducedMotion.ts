@@ -11,10 +11,10 @@ function subscribe(onChange: () => void) {
 }
 
 /**
- * Reduced-motion check for server-rendered components. The first client render
+ * Used instead of the Framer Motion hook, which reads the setting during the first render. The first client render
  * matches the server (false), so React does not hit a hydration mismatch.
  */
-export function useHydratedReducedMotion() {
+export function useReducedMotion() {
   return useSyncExternalStore(
     subscribe,
     () => window.matchMedia(QUERY).matches,

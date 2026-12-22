@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import type { ReactNode, MouseEvent } from "react";
 import { useTilt } from "@/hooks/useTilt";
 

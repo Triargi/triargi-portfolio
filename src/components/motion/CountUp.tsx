@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useInView, useReducedMotion } from "framer-motion";
+import { useInView } from "framer-motion";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 type CountUpProps = {
   value: string;
@@ -34,7 +35,7 @@ export function CountUp({ value, className = "", duration = 1400, delay = 0 }: C
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
   const reduced = useReducedMotion();
-  const [progress, setProgress] = useState(0);
+  const [progress, setProgress] = useState(1);
 
   useEffect(() => {
     if (!inView || reduced) return;
@@ -61,10 +62,11 @@ export function CountUp({ value, className = "", duration = 1400, delay = 0 }: C
 
   // The hidden copy holds the final width so nothing shifts while counting.
   return (
-    <span ref={ref} className={`inline-grid tabular-nums ${className}`}>
-      <span className="invisible col-start-1 row-start-1" aria-hidden>
-        {value}
-      </span>
+    <span
+      ref={ref}
+      data-value={value}
+      className={`inline-grid tabular-nums before:invisible before:col-start-1 before:row-start-1 before:content-[attr(data-value)] ${className}`}
+    >
       <span className="col-start-1 row-start-1">{valueAt(value, progress)}</span>
     </span>
   );

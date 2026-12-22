@@ -3,8 +3,6 @@ import type Lenis from "lenis";
 
 let lenisInstance: Lenis | null = null;
 
-const NAV_SCROLL_OFFSET = -88;
-
 export function setLenisInstance(instance: Lenis | null) {
   lenisInstance = instance;
 }
@@ -18,22 +16,24 @@ function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-export function scrollToSection(id: string, offset = NAV_SCROLL_OFFSET) {
+/** The gap under the header comes from scroll-margin-top in globals.css. */
+export function scrollToSection(id: string) {
   const section = document.getElementById(id);
   if (!section) return;
+
+  document.documentElement.classList.add("sections-ready");
 
   const reduced = prefersReducedMotion();
   const lenis = lenisInstance;
 
   if (lenis) {
+    lenis.resize();
     lenis.scrollTo(section, {
-      offset,
       duration: reduced ? 0 : 1.1,
       immediate: reduced,
     });
   } else {
-    const top = section.getBoundingClientRect().top + window.scrollY + offset;
-    window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
+    section.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
   }
 
   window.history.pushState(null, "", `#${id}`);

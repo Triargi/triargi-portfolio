@@ -1,11 +1,12 @@
 "use client";
 
 import { useRef, type MouseEvent } from "react";
-import { motion, useMotionValue, useSpring, useReducedMotion } from "framer-motion";
+import { useMotionValue, useSpring } from "framer-motion";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import portrait from "@/assets/portrait/argi-portrait.png";
 import { availabilityPersona, heroMetrics, siteConfig } from "@/data/resumeData";
 import { MagneticButton } from "./MagneticButton";
-import { StaggerText, BlurReveal } from "./motion/StaggerText";
+import { StaggerText, Rise } from "./motion/StaggerText";
 import { PortraitFrame } from "./motion/PortraitFrame";
 import { HeroScrollCue } from "./motion/HeroScrollCue";
 import { HeroBrandMarquee } from "./motion/HeroBrandMarquee";
@@ -13,7 +14,6 @@ import { MetricBadge, MetricChip } from "./MetricBadge";
 import { MetricConnectors } from "./motion/MetricConnectors";
 import { HeroSpotlight } from "./motion/HeroSpotlight";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
-import { EASE_CINEMATIC } from "@/lib/motion";
 import { handleHashLinkClick } from "@/lib/scroll-nav";
 
 /** Orbit portrait: tight framing, clear of face & lower torso */
@@ -28,7 +28,7 @@ const metricPositions = [
 const floatDurations = [5.8, 6.0, 6.2, 6.0, 6.4];
 const floatRanges = [2, 2, 3, 3, 3];
 
-export function Hero({ fromLoader = false }: { fromLoader?: boolean }) {
+export function Hero() {
   const reduced = useReducedMotion();
   const isDesktop = useIsDesktop();
   const heroRef = useRef<HTMLElement>(null);
@@ -72,8 +72,7 @@ export function Hero({ fromLoader = false }: { fromLoader?: boolean }) {
     spotlightOpacity.set(0);
   };
 
-  const portraitDelay = fromLoader ? 0.72 : 0;
-  const metricBaseDelay = fromLoader ? 0.35 : 0;
+  const metricBaseDelay = 0.1;
 
   return (
     <section
@@ -126,25 +125,13 @@ export function Hero({ fromLoader = false }: { fromLoader?: boolean }) {
         <div className="grid grid-cols-12 items-center gap-4 sm:gap-8 lg:gap-12 xl:gap-16">
           {/* Left: 6 columns */}
           <div className="relative z-20 order-1 col-span-12 lg:col-span-6">
-            {reduced ? (
-              <p className="mb-2.5 font-mono text-[10px] uppercase tracking-[0.26em] text-accent-lime/80 sm:mb-5 sm:text-[11px] sm:tracking-[0.32em]">
-                {siteConfig.headlineLine}
-              </p>
-            ) : (
-              <motion.p
-                className="mb-2.5 font-mono text-[10px] uppercase tracking-[0.26em] text-accent-lime/80 sm:mb-5 sm:text-[11px] sm:tracking-[0.32em]"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.15, duration: 0.5, ease: EASE_CINEMATIC }}
-              >
-                {siteConfig.headlineLine}
-              </motion.p>
-            )}
+            <Rise className="mb-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-accent-lime/90 sm:mb-5 sm:tracking-[0.3em]">
+              {siteConfig.headlineLine}
+            </Rise>
 
             <h1 className="hero-headline max-w-[720px] font-heading font-bold leading-[1.08] tracking-[-0.02em] sm:leading-[1.04] lg:leading-[1.02]">
               <StaggerText
-                delay={0.28}
-                as="span"
+                delay={0.05}
                 segments={[
                   { text: "I launch products and " },
                   { text: "build the systems", highlight: true },
@@ -153,27 +140,25 @@ export function Hero({ fromLoader = false }: { fromLoader?: boolean }) {
               />
             </h1>
 
-            <BlurReveal
+            <Rise
               className="hero-subcopy mt-3 max-w-full text-[0.875rem] leading-[1.6] text-muted sm:mt-5 sm:max-w-[620px] sm:text-base sm:leading-[1.7] md:text-[1.05rem]"
-              delay={0.75}
+              delay={0.35}
             >
               I run go-to-market for B2B software and AI companies in Europe, from positioning and
               launches to outbound campaigns. I build the automations myself with n8n and Claude.
               Before that I ran campaigns at Tokopedia, Janji Jiwa, Tentang Anak and Shopee.
-            </BlurReveal>
+            </Rise>
 
-            <BlurReveal
+            <Rise
               className="contact-safe-text hero-subcopy mt-3 max-w-full text-[0.8125rem] leading-[1.55] text-muted/88 sm:max-w-[620px] sm:text-sm sm:leading-[1.65]"
-              delay={0.88}
+              delay={0.45}
             >
               {availabilityPersona.heroAiNote}
-            </BlurReveal>
+            </Rise>
 
-            <motion.div
+            <Rise
               className="hero-cta-group mt-5 flex flex-col sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5 lg:gap-4"
-              initial={reduced ? false : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: reduced ? 0 : 0.95, duration: 0.55, ease: EASE_CINEMATIC }}
+              delay={0.55}
             >
               <MagneticButton
                 href="#case-studies"
@@ -197,7 +182,7 @@ export function Hero({ fromLoader = false }: { fromLoader?: boolean }) {
               </MagneticButton>
               <a
                 href="#contact"
-                className="hero-cta-text-link inline-flex min-h-11 items-center gap-1.5 self-start text-sm font-medium text-muted transition-colors hover:text-accent-cyan lg:hidden"
+                className="hero-cta-text-link hidden min-h-11 items-center gap-1.5 self-start text-sm font-medium text-muted transition-colors hover:text-accent-cyan sm:max-lg:inline-flex"
                 onClick={(e) => handleHashLinkClick(e, "#contact")}
               >
                 <span className="relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-accent-cyan/70 after:transition-transform hover:after:scale-x-100">
@@ -219,26 +204,17 @@ export function Hero({ fromLoader = false }: { fromLoader?: boolean }) {
                   </span>
                 </MagneticButton>
               </div>
-            </motion.div>
+            </Rise>
           </div>
 
           {/* Right: 5 columns, offset for breathing room */}
           <div
-            className="hero-portrait-col order-2 col-span-12 lg:col-span-5 lg:col-start-7"
+            className="hero-portrait-col order-2 col-span-12 flex flex-col lg:block lg:col-span-5 lg:col-start-7"
             ref={portraitAreaRef}
             onMouseMove={isDesktop && !reduced ? handlePortraitMove : undefined}
             onMouseLeave={isDesktop && !reduced ? handlePortraitLeave : undefined}
           >
-            <motion.div
-              className="hero-visual-composition relative mx-auto w-full max-w-[min(100%,300px)] sm:max-w-[320px] md:max-w-[360px] lg:mx-auto lg:max-w-[600px]"
-              initial={reduced ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                delay: portraitDelay,
-                duration: 0.6,
-                ease: EASE_CINEMATIC,
-              }}
-            >
+            <div className="hero-visual-composition relative mx-auto w-full max-w-[min(100%,300px)] sm:max-w-[320px] md:max-w-[360px] lg:mx-auto lg:max-w-[600px]">
               <PortraitFrame
                 src={portrait}
                 alt="Muhammad Triargi"
@@ -246,7 +222,7 @@ export function Hero({ fromLoader = false }: { fromLoader?: boolean }) {
                 mouseY={springY}
               />
 
-              <MetricConnectors baseDelay={portraitDelay + metricBaseDelay} />
+              <MetricConnectors baseDelay={0.8} />
 
               {heroMetrics.map((metric, i) => (
                   <MetricBadge
@@ -265,10 +241,10 @@ export function Hero({ fromLoader = false }: { fromLoader?: boolean }) {
                     parallax={isDesktop}
                   />
               ))}
-            </motion.div>
+            </div>
 
-            {/* Mobile: horizontal scroll chips */}
-            <div className="hero-metrics-scroll relative mt-3 lg:hidden">
+            {/* Phones: results sit above the portrait, in the first screen */}
+            <div className="hero-metrics-scroll relative order-first mb-4 lg:hidden">
               <div className="hero-metrics-scroll__fade-left" aria-hidden />
               <div className="hero-metrics-scroll__fade-right" aria-hidden />
               <div className="hero-metrics-scroll__track">

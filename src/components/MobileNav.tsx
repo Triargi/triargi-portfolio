@@ -8,7 +8,7 @@ const links = [
   { label: "Home", href: "#hero", icon: HomeIcon },
   { label: "About", href: "#about", icon: AboutIcon },
   { label: "Experience", href: "#experience", icon: ExpIcon },
-  { label: "Work", href: "#projects", icon: WorkIcon },
+  { label: "Work", href: "#case-studies", icon: WorkIcon },
   { label: "Contact", href: "#contact", icon: ContactIcon },
 ];
 
@@ -75,7 +75,7 @@ export function MobileNav() {
   }, []);
 
   return (
-    <nav className="mobile-bottom-nav fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-background/90 backdrop-blur-xl lg:hidden">
+    <nav aria-label="Sections" className="mobile-bottom-nav fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-background/90 backdrop-blur-xl lg:hidden">
       <div className="mobile-bottom-nav__inner flex items-center justify-around px-2 py-2">
         {links.map((link) => {
           const isActive = active === link.href;
@@ -87,13 +87,14 @@ export function MobileNav() {
               className={`flex min-h-11 min-w-11 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-lg px-3 py-1.5 transition-colors ${
                 isActive ? "text-accent-cyan" : "text-muted"
               }`}
+              aria-current={isActive ? "true" : undefined}
               onClick={(e) => {
                 setActiveFromClick(link.href);
                 handleHashLinkClick(e, link.href);
               }}
             >
               <Icon active={isActive} />
-              <span className="font-mono text-[9px]">{link.label}</span>
+              <span className="font-mono text-[10px]">{link.label}</span>
               {isActive && (
                 <motion.div
                   layoutId="mobile-nav-dot"

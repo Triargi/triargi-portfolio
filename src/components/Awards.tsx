@@ -63,7 +63,7 @@ export function Awards() {
             Recognition
           </p>
           <h2 className="mt-3 font-heading text-3xl font-bold md:text-4xl">
-            Recognition &amp; Credentials
+            Awards &amp; Training
           </h2>
         </SectionReveal>
 
@@ -80,8 +80,8 @@ export function Awards() {
               >
                 <motion.article
                   className="group glass-card flex h-full items-start gap-3.5 rounded-2xl p-6"
-                  initial={{ opacity: 0, y: 24, filter: "blur(6px)" }}
-                  whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.06, duration: 0.55, ease: EASE_CINEMATIC }}
                 >
@@ -89,7 +89,7 @@ export function Awards() {
                     <Icon />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <span className="inline-block w-fit rounded-full border border-border/70 bg-background/35 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.1em] text-muted/70">
+                    <span className="inline-block w-fit rounded-full border border-border/70 bg-background/35 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-muted/80">
                       {award.categoryLabel}
                     </span>
                     <h3 className="mt-1.5 line-clamp-2 font-heading text-sm font-semibold leading-snug">

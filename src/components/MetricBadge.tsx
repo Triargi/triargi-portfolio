@@ -2,13 +2,8 @@
 
 import Link from "next/link";
 import { handleHashLinkClick } from "@/lib/scroll-nav";
-import {
-  motion,
-  useMotionValue,
-  useTransform,
-  useReducedMotion,
-  type MotionValue,
-} from "framer-motion";
+import { motion, useMotionValue, useTransform, type MotionValue } from "framer-motion";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { CountUp } from "./motion/CountUp";
 import { EASE_CINEMATIC } from "@/lib/motion";
@@ -50,7 +45,7 @@ function MetricContent({
       <span className="metric-badge__value font-heading text-[15px] font-bold leading-none tracking-tight text-white/95">
         <CountUp value={value} delay={countDelay * 1000} />
       </span>
-      <span className="metric-badge__label font-mono text-[9px] font-medium uppercase leading-tight tracking-[0.12em] text-accent-cyan/75">
+      <span className="metric-badge__label font-mono text-[10px] font-medium uppercase leading-tight tracking-[0.12em] text-accent-cyan/75">
         {label}
       </span>
     </div>
@@ -107,10 +102,10 @@ export function MetricBadge({
       }}
     >
       <MetricBadgeChrome />
-      <MetricContent value={value} label={label} countDelay={1.3 + delay} />
+      <MetricContent value={value} label={label} countDelay={0.7 + delay} />
       {tooltip && (
         <span
-          className="pointer-events-none absolute left-1/2 top-[calc(100%+0.5rem)] z-30 w-max max-w-[180px] -translate-x-1/2 translate-y-1 rounded-lg border border-accent-cyan/20 bg-background/95 px-2.5 py-1.5 text-center font-mono text-[9px] leading-snug tracking-wide text-muted opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.4)] backdrop-blur-md transition-all duration-300 group-hover/metric:translate-y-0 group-hover/metric:opacity-100"
+          className="pointer-events-none absolute left-1/2 top-[calc(100%+0.5rem)] z-30 w-max max-w-[180px] -translate-x-1/2 translate-y-1 rounded-lg border border-accent-cyan/20 bg-background/95 px-2.5 py-1.5 text-center font-mono text-[10px] leading-snug tracking-wide text-muted opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.4)] backdrop-blur-md transition duration-300 group-hover/metric:translate-y-0 group-hover/metric:opacity-100"
           role="tooltip"
         >
           {tooltip}
@@ -129,7 +124,7 @@ export function MetricBadge({
       }}
       initial={reduced ? false : { opacity: 0, scale: 0.96 }}
       animate={{ opacity: 1, scale: 1 }}
-      transition={{ delay: 1.2 + delay, duration: 0.55, ease: EASE_CINEMATIC }}
+      transition={{ delay: 0.6 + delay, duration: 0.55, ease: EASE_CINEMATIC }}
       whileHover={
         hoverEnabled
           ? {
@@ -180,12 +175,12 @@ export function MetricChip({
       className={`metric-badge h-full w-full ${compact ? "metric-badge--chip" : ""} ${className}`}
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 1.1 + delay, duration: 0.45, ease: EASE_CINEMATIC }}
+      transition={{ delay: 0.4 + delay, duration: 0.45, ease: EASE_CINEMATIC }}
       whileTap={{ scale: 0.97 }}
     >
-      <MetricContent value={value} label={label} countDelay={1.2 + delay} />
+      <MetricContent value={value} label={label} countDelay={0.5 + delay} />
       {tooltip && !compact && (
-        <span className="mt-1 block font-mono text-[8px] leading-tight text-muted/70">
+        <span className="mt-1 block font-mono text-[10px] leading-tight text-muted/80">
           {tooltip}
         </span>
       )}

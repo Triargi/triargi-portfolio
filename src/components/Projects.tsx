@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { projects } from "@/data/resumeData";
 import { SectionReveal } from "./SectionReveal";
 import { ProjectCardVisual } from "./ProjectCardVisual";
@@ -26,8 +27,8 @@ function ProjectCard({
     >
       <motion.article
         className="project-card glass-card flex h-full flex-col overflow-hidden rounded-2xl"
-        initial={{ opacity: 0, y: 32, filter: "blur(8px)" }}
-        whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+        initial={{ opacity: 0, y: 32 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-40px" }}
         transition={{ delay: index * 0.1, duration: 0.65, ease: EASE_CINEMATIC }}
       >
@@ -37,7 +38,7 @@ function ProjectCard({
               {project.category}
             </p>
             {"period" in project && project.period ? (
-              <p className="project-card__period mt-1.5 font-mono text-[10px] tracking-[0.08em] text-muted/70">
+              <p className="project-card__period mt-1.5 font-mono text-[10px] tracking-[0.08em] text-muted/80">
                 {project.period}
               </p>
             ) : null}
@@ -58,7 +59,7 @@ function ProjectCard({
           </p>
 
           <p className="project-card__deliverable mt-4 font-mono text-[10px] leading-relaxed tracking-[0.04em] text-accent-cyan/70">
-            <span className="text-muted/45">Output · </span>
+            <span className="text-muted/80">Output · </span>
             {project.deliverable}
           </p>
 

@@ -7,7 +7,7 @@ import { MTLogo } from "@/components/brand/MTLogo";
 import { MagneticButton } from "./MagneticButton";
 import { handleHashLinkClick, scrollToTop } from "@/lib/scroll-nav";
 
-export function Navigation({ fromLoader = false }: { fromLoader?: boolean }) {
+export function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("#hero");
@@ -82,24 +82,21 @@ export function Navigation({ fromLoader = false }: { fromLoader?: boolean }) {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
     };
   }, [menuOpen]);
 
   return (
     <>
-      <motion.header
-        className="fixed top-0 left-0 right-0 z-50"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{
-          duration: 0.55,
-          delay: fromLoader ? 0.42 : 0.2,
-          ease: [0.22, 1, 0.36, 1],
-        }}
-      >
+      <header className="fixed top-0 left-0 right-0 z-50">
         <div className="mx-auto max-w-[1440px] px-4 pt-2 sm:px-6 md:pt-3 lg:px-10">
           <div
             className={`glass-nav relative flex h-16 items-center justify-between gap-3 px-3.5 lg:grid lg:h-[66px] lg:grid-cols-[1fr_auto_1fr] lg:justify-normal lg:gap-0 lg:px-4 ${
@@ -107,10 +104,10 @@ export function Navigation({ fromLoader = false }: { fromLoader?: boolean }) {
             }`}
           >
             <a
-              href="/"
+              href="#hero"
               className="glass-nav__brand group min-w-0 shrink lg:justify-self-start"
               data-cursor="nav"
-              aria-label="Muhammad Triargi, scroll to top"
+              aria-label="Muhammad Triargi, back to top"
               onClick={(e) => {
                 e.preventDefault();
                 scrollToTop();
@@ -128,7 +125,7 @@ export function Navigation({ fromLoader = false }: { fromLoader?: boolean }) {
               </span>
             </a>
 
-            <nav className="hidden items-center gap-4 lg:flex lg:justify-self-center xl:gap-6">
+            <nav aria-label="Main" className="hidden items-center gap-4 lg:flex lg:justify-self-center xl:gap-6">
               {navLinks.map((link) => (
                 <a
                   key={link.href}
@@ -136,6 +133,7 @@ export function Navigation({ fromLoader = false }: { fromLoader?: boolean }) {
                   className={`nav-link whitespace-nowrap text-[13px] tracking-[0.01em] ${
                     activeSection === link.href ? "nav-link--active" : "text-muted"
                   }`}
+                  aria-current={activeSection === link.href ? "true" : undefined}
                   data-cursor="nav"
                   onClick={(e) => {
                     setActiveFromClick(link.href);
@@ -164,7 +162,8 @@ export function Navigation({ fromLoader = false }: { fromLoader?: boolean }) {
                 type="button"
                 className={`glass-nav__menu hidden max-lg:flex ${menuOpen ? "glass-nav__menu--open" : ""}`}
                 onClick={() => setMenuOpen(!menuOpen)}
-                aria-label="Toggle menu"
+                aria-label={menuOpen ? "Close menu" : "Open menu"}
+                aria-controls="mobile-menu"
                 aria-expanded={menuOpen}
               >
                 <span className="flex flex-col gap-1.5">
@@ -188,16 +187,18 @@ export function Navigation({ fromLoader = false }: { fromLoader?: boolean }) {
             </div>
           </div>
         </div>
-      </motion.header>
+      </header>
 
       <AnimatePresence>
         {menuOpen && (
-          <motion.div
+          <motion.nav
+            id="mobile-menu"
+            aria-label="Menu"
             className="glass-nav-mobile fixed inset-0 z-40 flex flex-col lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.32 }}
+            transition={{ duration: 0.2 }}
           >
             <div className="flex flex-1 flex-col items-center justify-center gap-8 px-6 pt-24">
               {navLinks.map((link, i) => (
@@ -209,7 +210,7 @@ export function Navigation({ fromLoader = false }: { fromLoader?: boolean }) {
                   }`}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.05 }}
+                  transition={{ delay: i * 0.03, duration: 0.25 }}
                   onClick={(e) => {
                     setActiveFromClick(link.href);
                     handleHashLinkClick(e, link.href, () => setMenuOpen(false));
@@ -229,7 +230,7 @@ export function Navigation({ fromLoader = false }: { fromLoader?: boolean }) {
                 Download Resume
               </MagneticButton>
             </div>
-          </motion.div>
+          </motion.nav>
         )}
       </AnimatePresence>
     </>

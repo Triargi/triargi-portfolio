@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { useRef, type CSSProperties } from "react";
-import { motion, useInView, useScroll, useTransform, useReducedMotion } from "framer-motion";
+import { motion, useInView, useScroll, useTransform } from "framer-motion";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { experience } from "@/data/resumeData";
 import { experienceMetaBrandSizes, heroBrandByName } from "@/data/heroBrands";
 import { SectionReveal } from "./SectionReveal";
@@ -77,8 +78,8 @@ function TimelineItem({
       >
         <motion.div
           className="relative z-10 md:grid md:grid-cols-[minmax(0,1.85fr)_minmax(10.5rem,1fr)] md:items-stretch md:gap-x-8 lg:gap-x-10"
-          initial={{ opacity: 0, x: 28, filter: "blur(8px)" }}
-          animate={inView ? { opacity: 1, x: 0, filter: "blur(0px)" } : {}}
+          initial={{ opacity: 0, x: 28 }}
+          animate={inView ? { opacity: 1, x: 0 } : {}}
           transition={{ duration: 0.65, delay: index * 0.06, ease: EASE_CINEMATIC }}
         >
           <div className="min-w-0">

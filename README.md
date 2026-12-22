@@ -27,12 +27,12 @@ The site shows work history, case studies, projects and skills.
 
 ### UX & interaction
 
-- Cinematic loading screen with boot progress
+- Short CSS logo intro that never blocks the page
 - Smooth scrolling via Lenis
-- Framer Motion and GSAP-driven section reveals and micro-interactions
-- Custom cursor, magnetic buttons, and glow cards on desktop
+- Section reveals, count-up numbers and card tilt with Framer Motion
+- Cursor glow, magnetic buttons, and glow cards on desktop
 - Reduced-motion and mobile-friendly fallbacks
-- Below-fold lazy loading for performance
+- Fully server-rendered, with each section hydrating on its own
 
 ---
 
@@ -43,8 +43,7 @@ The site shows work history, case studies, projects and skills.
 | Framework | [Next.js 16](https://nextjs.org/) (App Router) |
 | Language | TypeScript |
 | Styling | Tailwind CSS v4 |
-| Animation | Framer Motion, GSAP, Lenis |
-| 3D | React Three Fiber, Three.js |
+| Animation | Framer Motion, CSS, Lenis |
 | Fonts | Inter, Space Grotesk, JetBrains Mono |
 | Deployment | Vercel |
 

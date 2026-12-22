@@ -1,47 +1,27 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { skillCategories } from "@/data/resumeData";
 import { SectionReveal } from "./SectionReveal";
 import { EASE_CINEMATIC } from "@/lib/motion";
 
 type SkillCategory = (typeof skillCategories)[number];
 
-function FloatingSkillChip({
-  skill,
-  index,
-}: {
-  skill: string;
-  index: number;
-}) {
-  const reduced = useReducedMotion();
-
+function FloatingSkillChip({ skill, index }: { skill: string; index: number }) {
   return (
     <motion.span
       className="inline-block"
-      initial={{ opacity: 0, scale: 0.92, filter: "blur(4px)" }}
-      whileInView={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+      initial={{ opacity: 0, scale: 0.95 }}
+      whileInView={{ opacity: 1, scale: 1 }}
       viewport={{ once: true }}
-      transition={{ delay: index * 0.025, duration: 0.4, ease: EASE_CINEMATIC }}
-      whileTap={{ scale: 0.94 }}
+      transition={{ delay: (index % 10) * 0.025, duration: 0.3, ease: EASE_CINEMATIC }}
     >
-      <motion.span
-        className="skill-chip block rounded-lg border border-border bg-background/40 px-3 py-1.5 text-muted transition-colors hover:border-accent-cyan/40 hover:text-accent-cyan"
-        animate={reduced ? {} : { y: [0, -3, 0] }}
-        transition={
-          reduced
-            ? undefined
-            : {
-                duration: 3.5 + (index % 5) * 0.4,
-                repeat: Infinity,
-                ease: "easeInOut",
-                delay: (index % 7) * 0.3,
-              }
-        }
+      <span
+        className="skill-chip block rounded-lg border border-border bg-background/40 px-3 py-1.5 text-muted hover:border-accent-cyan/40 hover:text-accent-cyan"
       >
         {skill}
-      </motion.span>
+      </span>
     </motion.span>
   );
 }
@@ -59,14 +39,13 @@ function SkillCategoryCard({
 }) {
   return (
     <motion.article
-      layout
       className={`glass-card rounded-2xl ${
         featured ? "border border-accent-cyan/12 p-6 md:p-7" : "p-6"
       } ${wide ? "sm:col-span-2" : ""} ${category.id === "applied-ai" ? "skill-card--ai" : ""}`}
-      initial={{ opacity: 0, y: 24, filter: "blur(6px)" }}
-      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      exit={{ opacity: 0, y: -12, filter: "blur(4px)" }}
-      transition={{ delay: index * 0.05, duration: 0.5, ease: EASE_CINEMATIC }}
+      initial={{ opacity: 0, y: 24 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -12 }}
+      transition={{ delay: index * 0.04, duration: 0.3, ease: EASE_CINEMATIC }}
     >
       <h3 className="skill-safe-text font-heading text-base font-semibold md:text-lg">
         {category.title}
@@ -74,9 +53,9 @@ function SkillCategoryCard({
       <p className="skill-safe-text mt-1.5 max-w-3xl text-sm leading-snug text-muted">
         {category.description}
       </p>
-      <p className="skill-safe-text mt-2 max-w-3xl text-[11px] leading-snug tracking-[0.01em] text-muted/70">
-        <span className="text-muted/45">Applied to · </span>
-        <span className="text-muted/70">
+      <p className="skill-safe-text mt-2 max-w-3xl text-[11px] leading-snug tracking-[0.01em] text-muted/80">
+        <span className="text-muted/80">Applied to · </span>
+        <span className="text-muted/80">
           {category.appliedTo.map((item, i) => (
             <span key={item}>
               {i > 0 && <span className="text-accent-cyan/35"> · </span>}
@@ -121,7 +100,8 @@ export function Skills() {
           <motion.button
             type="button"
             onClick={() => setActiveCategory(null)}
-            className={`skill-tab rounded-full border px-4 py-2 transition-all ${
+            aria-pressed={activeCategory === null}
+            className={`skill-tab rounded-full border min-h-11 px-4 py-2 transition ${
               activeCategory === null
                 ? "border-accent-blue bg-accent-blue/10 text-accent-cyan"
                 : "border-border text-muted hover:border-accent-blue/30"
@@ -135,7 +115,8 @@ export function Skills() {
               key={cat.id}
               type="button"
               onClick={() => setActiveCategory(activeCategory === cat.id ? null : cat.id)}
-              className={`skill-tab rounded-full border px-4 py-2 transition-all ${
+              aria-pressed={activeCategory === cat.id}
+              className={`skill-tab rounded-full border min-h-11 px-4 py-2 transition ${
                 activeCategory === cat.id
                   ? "border-accent-blue bg-accent-blue/10 text-accent-cyan"
                   : "border-border text-muted hover:border-accent-blue/30"

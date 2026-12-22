@@ -1,23 +1,13 @@
-"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
-import { EASE_CINEMATIC, staggerContainer, staggerItemFade } from "@/lib/motion";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 type StaggerTextProps = {
   segments: { text: string; highlight?: boolean }[];
-  className?: string;
+  /** Seconds before the first word */
   delay?: number;
-  as?: "h1" | "h2" | "p" | "span";
 };
 
-export function StaggerText({
-  segments,
-  className = "",
-  delay = 0,
-  as: Tag = "span",
-}: StaggerTextProps) {
-  const reduced = useReducedMotion();
+/** Headline that rises in word by word. CSS only, so it starts before any script loads. */
+export function StaggerText({ segments, delay = 0 }: StaggerTextProps) {
   const words = segments.flatMap((seg) =>
     seg.text
       .split(" ")
@@ -25,46 +15,19 @@ export function StaggerText({
       .map((word) => ({ word, highlight: seg.highlight }))
   );
 
-  if (reduced) {
-    return (
-      <Tag className={className}>
-        {segments.map((seg, i) =>
-          seg.highlight ? (
-            <span key={i} className="text-gradient-cyan">
-              {seg.text}
-            </span>
-          ) : (
-            <span key={i}>{seg.text}</span>
-          )
-        )}
-      </Tag>
-    );
-  }
-
-  return (
-    <motion.span
-      className={`inline ${className}`}
-      variants={staggerContainer}
-      initial="hidden"
-      animate="visible"
-      transition={{ delayChildren: delay }}
-    >
-      <Tag className="inline">
-        {words.map(({ word, highlight }, i) => (
-          <motion.span
-            key={`${word}-${i}`}
-            variants={staggerItemFade}
-            className="inline-block mr-[0.28em] last:mr-0"
-          >
-            {highlight ? <span className="text-gradient-cyan">{word}</span> : word}
-          </motion.span>
-        ))}
-      </Tag>
-    </motion.span>
-  );
+  return words.map(({ word, highlight }, i) => (
+    <span key={i}>
+      <span
+        className={`rise-word ${highlight ? "text-gradient-cyan" : ""}`}
+        style={{ "--rise-delay": `${(delay + i * 0.06).toFixed(2)}s` } as CSSProperties}
+      >
+        {word}
+      </span>{" "}
+    </span>
+  ));
 }
 
-export function BlurReveal({
+export function Rise({
   children,
   className = "",
   delay = 0,
@@ -73,18 +36,9 @@ export function BlurReveal({
   className?: string;
   delay?: number;
 }) {
-  const reduced = useReducedMotion();
-
-  if (reduced) return <div className={className}>{children}</div>;
-
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 18 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay, ease: EASE_CINEMATIC }}
-    >
+    <div className={`rise ${className}`} style={{ "--rise-delay": `${delay}s` } as CSSProperties}>
       {children}
-    </motion.div>
+    </div>
   );
 }

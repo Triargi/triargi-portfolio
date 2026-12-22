@@ -1,3 +1,5 @@
+export const SITE_URL = "https://triargi-portfolio.vercel.app";
+
 export const siteConfig = {
   name: "Muhammad Triargi",
   title: "Growth Marketing | Go-To-Market | AI Automation",
@@ -71,15 +73,6 @@ export const heroMetrics = [
     href: "#case-studies",
     parallax: 7,
   },
-];
-
-export const loadingKeywords = [
-  "GO-TO-MARKET",
-  "LAUNCHES",
-  "N8N",
-  "CLAUDE",
-  "SQL",
-  "CRM",
 ];
 
 export const capabilityFrameworkSteps = [

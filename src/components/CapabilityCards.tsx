@@ -1,7 +1,8 @@
 "use client";
 
 import { type ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { capabilities, capabilityFrameworkSteps } from "@/data/resumeData";
 import { SectionReveal } from "./SectionReveal";
 import { GlowCard } from "./motion/GlowCard";

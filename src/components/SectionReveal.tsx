@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import type { ReactNode } from "react";
 import { EASE_CINEMATIC, revealVariants, staggerContainer, staggerItem } from "@/lib/motion";
 
@@ -53,13 +54,11 @@ export function SectionReveal({
         opacity: 0,
         y: offset.y,
         x: offset.x,
-        filter: "blur(10px)",
       }}
       whileInView={{
         opacity: 1,
         y: 0,
         x: 0,
-        filter: "blur(0px)",
       }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.75, delay, ease: EASE_CINEMATIC }}

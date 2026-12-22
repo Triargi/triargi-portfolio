@@ -1,23 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  motion,
-  useMotionValue,
-  useSpring,
-  useReducedMotion,
-  AnimatePresence,
-} from "framer-motion";
+import { motion, useMotionValue, useSpring, AnimatePresence } from "framer-motion";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { springCursor } from "@/lib/motion";
 
 type CursorState = "default" | "nav" | "button" | "card" | "card-subtle";
 
 const CURSOR = {
-  default: { dot: 5, ring: 26, ringOpacity: 0.38, glow: 72, glowOpacity: 0.09 },
-  nav: { dot: 5, ring: 0, ringOpacity: 0, glow: 0, glowOpacity: 0 },
-  button: { dot: 6, ring: 16, ringOpacity: 0.28, glow: 36, glowOpacity: 0.05 },
-  card: { dot: 6, ring: 34, ringOpacity: 0.45, glow: 100, glowOpacity: 0.12 },
-  "card-subtle": { dot: 0, ring: 0, ringOpacity: 0, glow: 88, glowOpacity: 0.035 },
+  default: { ring: 26, ringOpacity: 0.38, glow: 72, glowOpacity: 0.09 },
+  nav: { ring: 0, ringOpacity: 0, glow: 0, glowOpacity: 0 },
+  button: { ring: 16, ringOpacity: 0.28, glow: 36, glowOpacity: 0.05 },
+  card: { ring: 34, ringOpacity: 0.45, glow: 100, glowOpacity: 0.12 },
+  "card-subtle": { ring: 0, ringOpacity: 0, glow: 88, glowOpacity: 0.035 },
 } as const;
 
 function resolveCursorState(el: Element): { state: CursorState; label: string } {
@@ -58,7 +53,6 @@ export function CustomCursor() {
     const mq = window.matchMedia("(min-width: 769px) and (pointer: fine)");
     const updateDesktop = () => {
       setIsDesktop(mq.matches);
-      document.body.classList.toggle("custom-cursor", mq.matches && !reduced);
     };
     updateDesktop();
     mq.addEventListener("change", updateDesktop);
@@ -93,10 +87,9 @@ export function CustomCursor() {
     return () => {
       window.removeEventListener("mousemove", onMove);
       document.body.removeEventListener("mouseleave", onLeave);
-      document.body.classList.remove("custom-cursor");
       mq.removeEventListener("change", updateDesktop);
     };
-  }, [x, y, reduced]);
+  }, [x, y]);
 
   if (!isDesktop || reduced) return null;
 
@@ -141,18 +134,6 @@ export function CustomCursor() {
           />
         )}
 
-        {cfg.dot > 0 && (
-          <motion.div
-            className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-cyan shadow-[0_0_10px_rgba(0,194,255,0.55)]"
-            animate={{
-              width: cfg.dot,
-              height: cfg.dot,
-              opacity: state === "nav" ? 0.85 : 1,
-            }}
-            transition={{ type: "spring", stiffness: 500, damping: 36 }}
-          />
-        )}
-
         <AnimatePresence mode="wait">
           {label && (
             <motion.div
@@ -163,7 +144,7 @@ export function CustomCursor() {
               exit={{ opacity: 0, x: -4 }}
               transition={{ duration: 0.15 }}
             >
-              <span className="font-mono text-[9px] uppercase tracking-wider text-accent-lime">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-accent-lime">
                 {label}
               </span>
             </motion.div>

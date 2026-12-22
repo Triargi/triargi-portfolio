@@ -1,12 +1,8 @@
 "use client";
 
 import { useRef, type ReactNode, type MouseEvent } from "react";
-import {
-  motion,
-  useMotionValue,
-  useSpring,
-  useReducedMotion,
-} from "framer-motion";
+import { motion, useMotionValue, useSpring } from "framer-motion";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { handleHashLinkClick } from "@/lib/scroll-nav";
 

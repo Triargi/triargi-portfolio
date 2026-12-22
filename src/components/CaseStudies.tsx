@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { caseStudies, type CaseStudy } from "@/data/resumeData";
 import { heroBrandByName } from "@/data/heroBrands";
 import { SectionReveal } from "./SectionReveal";
@@ -59,7 +59,7 @@ function OutcomeGrid({
         <div className="mt-3 grid flex-1 grid-cols-2 gap-2 sm:gap-2.5">
           {outcomes.map((metric) => (
             <div key={metric.label} className="case-featured-kpi__cell rounded-xl px-3 py-3 sm:px-3.5 sm:py-3.5">
-              <span className="case-study-label font-mono text-[9px] uppercase tracking-[0.12em] text-muted/90">
+              <span className="case-study-label font-mono text-[10px] uppercase tracking-[0.12em] text-muted/90">
                 {metric.label}
               </span>
               <p className="case-featured-kpi__value mt-1.5 font-mono text-xl font-semibold leading-none tracking-tight text-accent-lime sm:text-[1.35rem] lg:text-2xl">
@@ -79,7 +79,7 @@ function OutcomeGrid({
           key={metric.label}
           className="rounded-xl border border-border/70 bg-background/45 px-3 py-2.5"
         >
-          <span className="case-study-label block font-mono text-[9px] uppercase tracking-[0.1em] text-muted">
+          <span className="case-study-label block font-mono text-[10px] uppercase tracking-[0.1em] text-muted">
             {metric.label}
           </span>
           <span className="mt-1 block font-mono text-base font-semibold tabular-nums text-accent-lime">
@@ -92,14 +92,12 @@ function OutcomeGrid({
 }
 
 function FeaturedCaseCard({ study }: { study: CaseStudy }) {
-  const reduced = useReducedMotion();
-
   return (
     <GlowCard tilt tiltIntensity={1.5} glowColor="cyan" dataCursor="card" className="rounded-2xl">
       <motion.article
         className="glass-card relative overflow-hidden rounded-2xl border border-accent-cyan/12 p-5 md:p-6 lg:p-7"
-        initial={reduced ? undefined : { opacity: 0, y: 28, filter: "blur(8px)" }}
-        whileInView={reduced ? undefined : { opacity: 1, y: 0, filter: "blur(0px)" }}
+        initial={{ opacity: 0, y: 28 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-50px" }}
         transition={{ duration: 0.7, ease: EASE_CINEMATIC }}
       >
@@ -138,7 +136,7 @@ function FeaturedCaseCard({ study }: { study: CaseStudy }) {
               </div>
             </div>
 
-            <div className="mt-5 border-t border-border/70 pt-5 lg:mt-auto">
+            <div className="mt-6 border-t border-border/70 pt-5">
               <CaseStudyTags tags={study.tags} />
             </div>
           </div>
@@ -153,14 +151,12 @@ function FeaturedCaseCard({ study }: { study: CaseStudy }) {
 }
 
 function SupportingCaseCard({ study, index }: { study: CaseStudy; index: number }) {
-  const reduced = useReducedMotion();
-
   return (
     <GlowCard tilt tiltIntensity={4} glowColor="cyan" dataCursor="card-subtle" className="h-full rounded-2xl">
       <motion.article
         className="glass-card flex h-full flex-col overflow-hidden rounded-2xl p-5 md:p-6"
-        initial={reduced ? undefined : { opacity: 0, y: 24, filter: "blur(8px)" }}
-        whileInView={reduced ? undefined : { opacity: 1, y: 0, filter: "blur(0px)" }}
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-40px" }}
         transition={{ delay: 0.12 + index * 0.1, duration: 0.65, ease: EASE_CINEMATIC }}
       >

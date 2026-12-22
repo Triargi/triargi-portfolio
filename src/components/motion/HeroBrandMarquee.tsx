@@ -28,7 +28,7 @@ function MarqueeTrack({ trackIndex, ariaHidden }: { trackIndex: number; ariaHidd
 
 export function HeroBrandMarquee() {
   return (
-    <div className="experience-rail" aria-label="Experience across leading companies">
+    <div className="experience-rail" role="group" aria-label="Companies I have worked with">
       <div className="experience-rail__bridge" aria-hidden />
       <div className="experience-rail__strip">
         <div className="experience-rail__label">
