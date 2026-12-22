@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useHydratedReducedMotion } from "@/hooks/useHydratedReducedMotion";
 
 type AnimatedBackgroundProps = {
   variant?: "hero" | "subtle";
@@ -8,7 +9,7 @@ type AnimatedBackgroundProps = {
 };
 
 export function AnimatedBackground({ variant = "hero", className = "" }: AnimatedBackgroundProps) {
-  const reduced = useReducedMotion();
+  const reduced = useHydratedReducedMotion();
   const opacity = variant === "hero" ? 0.25 : 0.12;
 
   return (

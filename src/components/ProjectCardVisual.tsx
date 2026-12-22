@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 type ProjectVisualId =
   | "campaign-ml"
-  | "covid-dashboard"
+  | "buying-signals"
   | "enterprise-marketing"
   | "c-level-tracker";
 
@@ -124,7 +124,7 @@ function KpiPanelVisual({ id }: { id: string }) {
 
 const VISUALS: Record<ProjectVisualId, (props: { id: string }) => ReactNode> = {
   "campaign-ml": MlFlowVisual,
-  "covid-dashboard": DashboardVisual,
+  "buying-signals": DashboardVisual,
   "enterprise-marketing": ProductOpsVisual,
   "c-level-tracker": KpiPanelVisual,
 };

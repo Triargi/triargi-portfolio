@@ -90,8 +90,7 @@ export function Projects() {
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent-cyan">Projects</p>
           <h2 className="mt-3 font-heading text-3xl font-bold md:text-4xl">Selected Work</h2>
           <p className="mt-4 max-w-2xl text-muted">
-            Analytics, product operations, and machine learning projects from campaign performance
-            work and structured learning programs.
+            Tools, products and models I&apos;ve built or helped launch.
           </p>
         </SectionReveal>
 

@@ -19,7 +19,10 @@ export function StaggerText({
 }: StaggerTextProps) {
   const reduced = useReducedMotion();
   const words = segments.flatMap((seg) =>
-    seg.text.split(" ").map((word) => ({ word, highlight: seg.highlight }))
+    seg.text
+      .split(" ")
+      .filter(Boolean)
+      .map((word) => ({ word, highlight: seg.highlight }))
   );
 
   if (reduced) {

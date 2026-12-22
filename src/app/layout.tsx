@@ -22,18 +22,18 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://muhammadtriargi.com"),
+  metadataBase: new URL("https://triargi-portfolio.vercel.app"),
   icons: {
     icon: "/logo/mt-logo.svg",
     apple: "/logo/mt-logo.svg",
   },
-  title: "Muhammad Triargi | Campaign Performance & Growth Analytics",
+  title: "Muhammad Triargi | Growth Marketing, Go-To-Market & AI Automation",
   description:
-    "Campaign Performance Analyst with 5+ years across e-commerce, retail, FMCG, and digital consumer businesses. Open to growth roles and AI-related opportunities in product, operations, and workflow automation.",
+    "Growth marketer in Jakarta. Go-to-market, launches, outbound and AI automation for B2B software and AI companies.",
   openGraph: {
-    title: "Muhammad Triargi | Campaign Performance & Growth Analytics",
+    title: "Muhammad Triargi | Growth Marketing, Go-To-Market & AI Automation",
     description:
-      "Campaign Performance • CRM & Lifecycle • Growth Analytics • Open to AI Product & Applied AI Workflows",
+      "Growth marketer in Jakarta. Go-to-market, launches, outbound and AI automation for B2B software and AI companies.",
     type: "website",
   },
 };

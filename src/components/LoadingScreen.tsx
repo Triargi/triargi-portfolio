@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { useHydratedReducedMotion } from "@/hooks/useHydratedReducedMotion";
 import { MTLogo } from "@/components/brand/MTLogo";
 import { BOOT_LOADER_DURATION, linearBootProgress } from "@/lib/boot-progress";
 
@@ -11,21 +12,21 @@ type LoadingScreenProps = {
 
 type BootPhase = "enter" | "running" | "ready" | "exit";
 
-const STATUS_COPY = "Initializing growth system";
+const STATUS_COPY = "Loading portfolio";
 
 /**
  * Fixed slots spread across the viewport (not edge-only).
  * Each slot rotates through 2 words on a staggered timer.
  */
 const AMBIENT_SLOTS = [
-  { top: "11%", left: "22%", opacity: 0.2, words: ["+440% GROWTH", "SEGMENTATION"] as const },
-  { top: "14%", left: "74%", opacity: 0.18, words: ["70B+ GMV", "ROI MODELING"] as const },
+  { top: "11%", left: "22%", opacity: 0.2, words: ["GO-TO-MARKET", "SEGMENTATION"] as const },
+  { top: "14%", left: "74%", opacity: 0.18, words: ["LAUNCHES", "OUTBOUND"] as const },
   { top: "22%", left: "48%", opacity: 0.17, words: ["SQL", "DASHBOARDING"] as const },
   { top: "28%", left: "32%", opacity: 0.16, words: ["GTM", "LIFECYCLE"] as const },
-  { top: "30%", left: "62%", opacity: 0.19, words: ["PRODUCT OPS", "INSIGHTS"] as const },
+  { top: "30%", left: "62%", opacity: 0.19, words: ["AUTOMATION", "INSIGHTS"] as const },
   { top: "68%", left: "26%", opacity: 0.15, words: ["FORECASTING", "PRODUCT STRATEGY"] as const },
-  { top: "72%", left: "52%", opacity: 0.18, words: ["SEGMENTATION", "+440% GROWTH"] as const },
-  { top: "76%", left: "70%", opacity: 0.16, words: ["LIFECYCLE", "70B+ GMV"] as const },
+  { top: "72%", left: "52%", opacity: 0.18, words: ["SEGMENTATION", "GO-TO-MARKET"] as const },
+  { top: "76%", left: "70%", opacity: 0.16, words: ["LIFECYCLE", "LAUNCHES"] as const },
   { top: "82%", left: "38%", opacity: 0.14, words: ["DASHBOARDING", "GTM"] as const },
   { top: "84%", left: "58%", opacity: 0.21, words: ["INSIGHTS", "FORECASTING"] as const },
 ] as const;
@@ -182,7 +183,7 @@ function AmbientWordField({
 }
 
 export function LoadingScreen({ onComplete }: LoadingScreenProps) {
-  const reduced = useReducedMotion();
+  const reduced = useHydratedReducedMotion();
   const [progress, setProgress] = useState(0);
   const [phase, setPhase] = useState<BootPhase>("enter");
   const [visible, setVisible] = useState(true);
@@ -321,11 +322,11 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
                   ease: "linear",
                 }}
               >
-                <span className="text-accent-cyan/90">Growth Strategy</span>
+                <span className="text-accent-cyan/90">Growth Marketing</span>
                 <span className="mx-2 text-muted/50">·</span>
-                <span className="text-[#F4F7FA]/75">Product Operations</span>
+                <span className="text-[#F4F7FA]/75">Go-To-Market</span>
                 <span className="mx-2 text-muted/50">·</span>
-                <span className="text-accent-lime/70">Insights</span>
+                <span className="text-accent-lime/70">AI Automation</span>
               </motion.p>
 
               <motion.div

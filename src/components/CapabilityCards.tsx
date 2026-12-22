@@ -244,11 +244,10 @@ export function CapabilityCards() {
         <SectionReveal>
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent-cyan">What I Do</p>
           <h2 className="mt-3 max-w-3xl font-heading text-3xl font-bold leading-tight text-balance md:text-4xl lg:max-w-[45rem]">
-            How I Turn Business Problems Into Growth Systems
+            Four Things I Can Take Off Your Hands
           </h2>
           <p className="mt-4 max-w-2xl text-muted">
-            I connect strategy, product operations, data, and cross-functional execution into systems
-            that help teams move from scattered initiatives to measurable outcomes.
+            I can plan a campaign, write it, build the automation behind it and report on the results.
           </p>
         </SectionReveal>
 

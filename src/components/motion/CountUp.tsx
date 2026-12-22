@@ -6,54 +6,66 @@ import { useInView, useReducedMotion } from "framer-motion";
 type CountUpProps = {
   value: string;
   className?: string;
+  /** Count length in ms */
   duration?: number;
+  /** Wait before counting, in ms */
+  delay?: number;
 };
 
-export function CountUp({ value, className = "", duration = 1400 }: CountUpProps) {
+const NUMBER = /\d[\d,]*(?:\.\d+)?/;
+
+/** Formats progress 0–1 of the number inside `value`, keeping its commas, decimals and symbols. */
+function valueAt(value: string, progress: number) {
+  const match = value.match(NUMBER);
+  if (!match || progress >= 1) return value;
+
+  const raw = match[0];
+  const decimals = raw.split(".")[1]?.length ?? 0;
+  const current = parseFloat(raw.replace(/,/g, "")) * progress;
+  const formatted = current.toLocaleString("en-US", {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+    useGrouping: raw.includes(","),
+  });
+  return value.replace(raw, formatted);
+}
+
+export function CountUp({ value, className = "", duration = 1400, delay = 0 }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
   const reduced = useReducedMotion();
-  const [display, setDisplay] = useState(value);
-  const hasRun = useRef(false);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    if (!inView || hasRun.current) return;
-    if (reduced) {
-      setDisplay(value);
-      hasRun.current = true;
-      return;
-    }
+    if (!inView || reduced) return;
 
-    const numMatch = value.match(/[\d.]+/);
-    if (!numMatch) {
-      setDisplay(value);
-      hasRun.current = true;
-      return;
-    }
-
-    const target = parseFloat(numMatch[0]);
-    const prefix = value.slice(0, value.indexOf(numMatch[0]));
-    const suffix = value.slice(value.indexOf(numMatch[0]) + numMatch[0].length);
-    const startTime = performance.now();
-    hasRun.current = true;
-
-    const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
-
+    let frame = 0;
+    const startTime = performance.now() + delay;
     const tick = (now: number) => {
-      const progress = Math.min(1, (now - startTime) / duration);
-      const eased = easeOut(progress);
-      const current = target * eased;
-      const formatted = Number.isInteger(target) ? Math.round(current) : current.toFixed(1);
-      setDisplay(`${prefix}${formatted}${suffix}`);
-      if (progress < 1) requestAnimationFrame(tick);
+      const t = Math.min(1, Math.max(0, (now - startTime) / duration));
+      setProgress(1 - Math.pow(1 - t, 3));
+      if (t < 1) frame = requestAnimationFrame(tick);
     };
+    frame = requestAnimationFrame(tick);
 
-    requestAnimationFrame(tick);
-  }, [inView, value, reduced, duration]);
+    return () => cancelAnimationFrame(frame);
+  }, [inView, reduced, duration, delay]);
 
+  if (reduced) {
+    return (
+      <span ref={ref} className={className}>
+        {value}
+      </span>
+    );
+  }
+
+  // The hidden copy holds the final width so nothing shifts while counting.
   return (
-    <span ref={ref} className={className}>
-      {display}
+    <span ref={ref} className={`inline-grid tabular-nums ${className}`}>
+      <span className="invisible col-start-1 row-start-1" aria-hidden>
+        {value}
+      </span>
+      <span className="col-start-1 row-start-1">{valueAt(value, progress)}</span>
     </span>
   );
 }

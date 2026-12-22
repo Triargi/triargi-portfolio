@@ -2,7 +2,8 @@
 
 import dynamic from "next/dynamic";
 import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useHydratedReducedMotion } from "@/hooks/useHydratedReducedMotion";
 import { LoadingScreen } from "@/components/LoadingScreen";
 import { Navigation } from "@/components/Navigation";
 
@@ -10,6 +11,7 @@ const CustomCursor = dynamic(
   () => import("@/components/CustomCursor").then((m) => ({ default: m.CustomCursor })),
   { ssr: false }
 );
+import { ScrollProgress } from "@/components/motion/ScrollProgress";
 import { Hero } from "@/components/Hero";
 import {
   Awards,
@@ -25,7 +27,7 @@ import { EASE_CINEMATIC } from "@/lib/motion";
 
 export default function Home() {
   const [loaded, setLoaded] = useState(false);
-  const reduced = useReducedMotion();
+  const reduced = useHydratedReducedMotion();
 
   return (
     <>
@@ -34,6 +36,7 @@ export default function Home() {
       {loaded && (
         <>
           <CustomCursor />
+          <ScrollProgress />
           <Navigation fromLoader />
           <motion.main
             className="site-main"

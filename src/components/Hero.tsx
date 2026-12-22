@@ -20,7 +20,7 @@ import { handleHashLinkClick } from "@/lib/scroll-nav";
 const metricPositions = [
   { top: "10%", left: "-7%" },
   { top: "10%", right: "-5%" },
-  { bottom: "24%", left: "-14%" },
+  { bottom: "24%", left: "-8%" },
   { bottom: "14%", right: "-2%" },
   { top: "50%", right: "-6%" },
 ];
@@ -146,9 +146,9 @@ export function Hero({ fromLoader = false }: { fromLoader?: boolean }) {
                 delay={0.28}
                 as="span"
                 segments={[
-                  { text: "I build " },
-                  { text: "growth systems", highlight: true },
-                  { text: " that connect strategy, product, data, and execution." },
+                  { text: "I launch products and " },
+                  { text: "build the systems", highlight: true },
+                  { text: " that sell them." },
                 ]}
               />
             </h1>
@@ -157,11 +157,9 @@ export function Hero({ fromLoader = false }: { fromLoader?: boolean }) {
               className="hero-subcopy mt-3 max-w-full text-[0.875rem] leading-[1.6] text-muted sm:mt-5 sm:max-w-[620px] sm:text-base sm:leading-[1.7] md:text-[1.05rem]"
               delay={0.75}
             >
-              Campaign Performance and Growth Analytics professional with 5+ years across
-              e-commerce, retail, FMCG, and digital consumer businesses. Experienced in CRM
-              lifecycle, campaign operations, segmentation, and cross-functional execution,
-              with a track record of 70B+ monthly GMV, +379% transaction growth, and 14.8%
-              CRM reactivation conversion.
+              I run go-to-market for B2B software and AI companies in Europe, from positioning and
+              launches to outbound campaigns. I build the automations myself with n8n and Claude.
+              Before that I ran campaigns at Tokopedia, Janji Jiwa, Tentang Anak and Shopee.
             </BlurReveal>
 
             <BlurReveal
@@ -250,8 +248,7 @@ export function Hero({ fromLoader = false }: { fromLoader?: boolean }) {
 
               <MetricConnectors baseDelay={portraitDelay + metricBaseDelay} />
 
-              {!reduced &&
-                heroMetrics.map((metric, i) => (
+              {heroMetrics.map((metric, i) => (
                   <MetricBadge
                     key={metric.label}
                     value={metric.value}
@@ -267,7 +264,7 @@ export function Hero({ fromLoader = false }: { fromLoader?: boolean }) {
                     mouseY={springY}
                     parallax={isDesktop}
                   />
-                ))}
+              ))}
             </motion.div>
 
             {/* Mobile: horizontal scroll chips */}

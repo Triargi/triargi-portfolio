@@ -1,6 +1,6 @@
 # triargi-portfolio
 
-Personal portfolio for **Muhammad Triargi**, a Campaign Performance and Growth Analytics professional with experience across e-commerce, retail, FMCG, and digital consumer businesses.
+Personal portfolio for **Muhammad Triargi**, a growth marketer in Jakarta working on go-to-market, launches, outbound and AI automation.
 
 **Live site:** [triargi-portfolio.vercel.app](https://triargi-portfolio.vercel.app)
 
@@ -10,14 +10,14 @@ Personal portfolio for **Muhammad Triargi**, a Campaign Performance and Growth A
 
 This project is a single-page portfolio built with Next.js. It presents professional experience, case studies, projects, skills, and contact details in a cinematic, performance-focused layout inspired by modern product marketing sites.
 
-The site is designed to communicate both core strengths (campaign performance, CRM lifecycle, analytics, and execution) and an active transition into applied AI workflows, product systems, and automation.
+The site shows work history, case studies, projects and skills.
 
 ---
 
 ## Features
 
 - **Hero** — Headline, portrait, animated metrics, brand marquee, and primary CTAs
-- **Capabilities** — Four-pillar framework for campaign, analytics, tools, and product operations
+- **Capabilities** — Go-to-market, campaigns, automation and product
 - **Experience timeline** — Work history with highlights and performance metrics
 - **Case studies** — Featured and supporting impact stories with measurable outcomes
 - **Projects** — Selected work across analytics, CRM, ML, and product operations
@@ -137,7 +137,7 @@ Planned production domain: [muhammadtriargi.com](https://muhammadtriargi.com)
 ## Author
 
 **Muhammad Triargi**  
-Campaign Performance · CRM Lifecycle · Growth Analytics · Applied AI Workflows
+Growth Marketing · Go-To-Market · AI Automation
 
 - Website: [triargi-portfolio.vercel.app](https://triargi-portfolio.vercel.app)
 - LinkedIn: [linkedin.com/in/muhammad-triargi](https://www.linkedin.com/in/muhammad-triargi/)

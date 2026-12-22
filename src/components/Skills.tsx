@@ -105,10 +105,9 @@ export function Skills() {
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <SectionReveal>
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent-cyan">Skills</p>
-          <h2 className="mt-3 font-heading text-3xl font-bold md:text-4xl">Capability Matrix</h2>
+          <h2 className="mt-3 font-heading text-3xl font-bold md:text-4xl">What I Work With</h2>
           <p className="mt-4 max-w-2xl text-muted">
-            Technical depth meets business fluency, from SQL and Python to applied AI workflows,
-            GTM, and stakeholder alignment.
+            Pick a group to see the skills and tools behind it.
           </p>
         </SectionReveal>
 

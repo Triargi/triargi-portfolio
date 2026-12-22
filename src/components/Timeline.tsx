@@ -68,7 +68,8 @@ function TimelineItem({
       </div>
 
       <GlowCard
-        tilt={false}
+        tilt
+        tiltIntensity={1.5}
         glowColor={item.featured ? "lime" : "cyan"}
         className={`relative mb-8 w-full flex-1 overflow-hidden rounded-2xl p-4 md:max-w-[58rem] md:p-5 ${
           item.featured ? "glass-card border-accent-lime/20" : "glass-card"
@@ -154,10 +155,10 @@ export function Timeline() {
       <div className="mx-auto max-w-4xl px-5 md:max-w-7xl md:px-8">
         <SectionReveal>
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent-cyan">Experience</p>
-          <h2 className="mt-3 font-heading text-3xl font-bold md:text-4xl">Growth Systems in Practice</h2>
+          <h2 className="mt-3 font-heading text-3xl font-bold md:text-4xl">Where I&apos;ve Worked</h2>
           <p className="mt-4 max-w-2xl text-muted">
-            A career timeline across e-commerce, retail, FMCG, and performance marketing, turning
-            strategy, product operations, and data into measurable business outcomes.
+            Around 5 years in campaigns and business development, from marketplaces and consumer
+            brands to B2B software.
           </p>
         </SectionReveal>
 
@@ -175,7 +176,7 @@ export function Timeline() {
           />
 
           {experience.map((item, i) => (
-            <TimelineItem key={item.company} item={item} index={i} />
+            <TimelineItem key={`${item.company}-${item.period}`} item={item} index={i} />
           ))}
         </div>
       </div>

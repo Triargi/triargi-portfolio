@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useHydratedReducedMotion } from "@/hooks/useHydratedReducedMotion";
 import {
   MT_COLORS,
   MT_FRAME_PATH,
@@ -155,7 +156,7 @@ export function MTLogo({
   reducedMotion,
   label,
 }: MTLogoProps) {
-  const systemReduced = useReducedMotion();
+  const systemReduced = useHydratedReducedMotion();
   const reduced = reducedMotion ?? !!systemReduced;
   const isPulse = glow === "pulse" || glow === true;
 

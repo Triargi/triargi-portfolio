@@ -81,7 +81,7 @@ export function Contact() {
             <SectionReveal className="max-w-xl">
               <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent-cyan">Contact</p>
               <h2 className="mt-3 font-heading text-3xl font-bold leading-tight md:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
-                Let&apos;s Build Something Meaningful
+                Hiring? Let&apos;s Talk
               </h2>
               <p className="contact-safe-text mt-4 text-base leading-relaxed text-muted md:text-[1.05rem]">
                 {availabilityPersona.contactIntro}
@@ -210,7 +210,7 @@ export function Contact() {
             viewport={{ once: true }}
             transition={{ delay: 0.2, duration: 0.5, ease: EASE_CINEMATIC }}
           >
-            Looking forward to meaningful work and strong teams.
+            Thanks for reading.
           </motion.p>
         </div>
       </section>

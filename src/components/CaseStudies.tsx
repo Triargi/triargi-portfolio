@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { caseStudies, type CaseStudy } from "@/data/resumeData";
 import { heroBrandByName } from "@/data/heroBrands";
 import { SectionReveal } from "./SectionReveal";
+import { CountUp } from "./motion/CountUp";
 import { GlowCard } from "./motion/GlowCard";
 import { EASE_CINEMATIC } from "@/lib/motion";
 
@@ -62,7 +63,7 @@ function OutcomeGrid({
                 {metric.label}
               </span>
               <p className="case-featured-kpi__value mt-1.5 font-mono text-xl font-semibold leading-none tracking-tight text-accent-lime sm:text-[1.35rem] lg:text-2xl">
-                {metric.value}
+                <CountUp value={metric.value} />
               </p>
             </div>
           ))}
@@ -82,7 +83,7 @@ function OutcomeGrid({
             {metric.label}
           </span>
           <span className="mt-1 block font-mono text-base font-semibold tabular-nums text-accent-lime">
-            {metric.value}
+            <CountUp value={metric.value} />
           </span>
         </div>
       ))}
@@ -94,7 +95,7 @@ function FeaturedCaseCard({ study }: { study: CaseStudy }) {
   const reduced = useReducedMotion();
 
   return (
-    <GlowCard tilt={false} glowColor="cyan" dataCursor="card" className="rounded-2xl">
+    <GlowCard tilt tiltIntensity={1.5} glowColor="cyan" dataCursor="card" className="rounded-2xl">
       <motion.article
         className="glass-card relative overflow-hidden rounded-2xl border border-accent-cyan/12 p-5 md:p-6 lg:p-7"
         initial={reduced ? undefined : { opacity: 0, y: 28, filter: "blur(8px)" }}
@@ -155,7 +156,7 @@ function SupportingCaseCard({ study, index }: { study: CaseStudy; index: number 
   const reduced = useReducedMotion();
 
   return (
-    <GlowCard tilt={false} glowColor="cyan" dataCursor="card-subtle" className="h-full rounded-2xl">
+    <GlowCard tilt tiltIntensity={4} glowColor="cyan" dataCursor="card-subtle" className="h-full rounded-2xl">
       <motion.article
         className="glass-card flex h-full flex-col overflow-hidden rounded-2xl p-5 md:p-6"
         initial={reduced ? undefined : { opacity: 0, y: 24, filter: "blur(8px)" }}
@@ -201,8 +202,7 @@ export function CaseStudies() {
             Growth Problems I&apos;ve Solved
           </h2>
           <p className="mt-4 max-w-2xl text-muted">
-            Selected examples of how I turned business challenges into clearer systems, sharper
-            execution, and measurable commercial outcomes.
+            What was wrong, what I did and what changed. Client names are private.
           </p>
         </SectionReveal>
 

@@ -141,7 +141,7 @@ export const testimonial = {
 };
 
 export const stats = [
-  { value: "+440%", label: "Campaign uplift" },
+  { value: "+379%", label: "Transactions" },
   { value: "70B+", label: "GMV scaled" },
   { value: "5+", label: "Years experience" },
   { value: "24+", label: "Projects shipped" },
